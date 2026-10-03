@@ -1,0 +1,51 @@
+# The site source lives in package/package, not the repository root.
+[build]
+  base = "package/package"
+  publish = "dist"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The outdoor wellness page was replaced by the Global Trade Desk.
+[[redirects]]
+  from = "/outdoor-wellness"
+  to = "/trade-inquiries.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/outdoor-wellness.html"
+  to = "/trade-inquiries.html"
+  status = 301
+  force = true
+
+# Serve the branded error page instead of Netlify's default. Without `force`
+# this only fires for paths that match no file in dist/.
+[[redirects]]
+  from = "/*"
+  to = "/error-404.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Media filenames are stable and busted with ?v= query strings when they change.
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

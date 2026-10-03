@@ -33,9 +33,9 @@
 @media (min-width: 992px) {
     .site-header.sticky-header.is-fixed {
         top: 1.25rem;
-        left: 2.1875rem;
-        right: 2.1875rem;
-        border-radius: 1.25rem;
+        left: 3rem;
+        right: 3rem;
+        border-radius: 1rem;
     }
 }
 .site-header.sticky-header.is-fixed .main-bar-wraper {
@@ -132,7 +132,7 @@
 }
 .brand-logo img {
     display: block;
-    height: 3.5rem;
+    height: 2.25rem;
     width: auto;
     max-width: none;
     object-fit: contain;
@@ -141,7 +141,7 @@
 }
 @media (min-width: 992px) {
     .brand-logo img {
-        height: 4.5rem;
+        height: 2.75rem;
     }
 }
 .site-header.site-header--brand .brand-logo {
@@ -216,10 +216,10 @@
 }
 @media (min-width: 992px) {
     .site-header.site-header--brand {
-        left: 2.1875rem;
-        right: 2.1875rem;
-        top: 2.1875rem;
-        border-radius: 1.25rem;
+        left: 3rem;
+        right: 3rem;
+        top: 1.25rem;
+        border-radius: 1rem;
     }
 }
 .site-header.site-header--brand .main-bar-wraper {
@@ -246,7 +246,12 @@
     position: relative;
     z-index: 1;
     border-radius: inherit;
-    min-height: 4.5rem;
+    min-height: 3.5rem;
+}
+.site-header .site-button {
+    min-height: 2.5rem;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.75rem;
 }
 .site-header.site-header--brand .brand-wordmark {
     color: #ffffff;
@@ -309,13 +314,13 @@ body.nav-open .menu-close.fade-overlay.menu-close--portal {
 
 .header-nav.header-nav--portal {
     position: fixed !important;
-    top: 5.25rem !important;
+    top: 4.25rem !important;
     right: 0.75rem !important;
     left: auto !important;
     bottom: auto !important;
     width: min(18.5rem, calc(100vw - 1.5rem)) !important;
     height: auto !important;
-    max-height: min(32rem, calc(100dvh - 6.5rem)) !important;
+    max-height: min(32rem, calc(100dvh - 5.5rem)) !important;
     margin: 0 !important;
     padding: 1.25rem 1.35rem 1.35rem !important;
     z-index: 100045 !important;

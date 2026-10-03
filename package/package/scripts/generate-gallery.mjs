@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
 import sharp from "sharp";
@@ -85,6 +86,31 @@ async function listMediaFiles(dir, pattern, excludeSubdirs = true) {
   }
 }
 
+async function hashFile(filePath) {
+  const buffer = await fs.readFile(filePath);
+  return crypto.createHash("sha1").update(buffer).digest("hex");
+}
+
+// The same clip often lives in both source folders, so collecting them
+// naively would publish it twice and double the asset payload.
+async function dedupeByContent(files) {
+  const seen = new Map();
+  const unique = [];
+  const duplicates = [];
+
+  for (const filePath of files) {
+    const hash = await hashFile(filePath);
+    if (seen.has(hash)) {
+      duplicates.push({ path: filePath, original: seen.get(hash) });
+      continue;
+    }
+    seen.set(hash, filePath);
+    unique.push(filePath);
+  }
+
+  return { unique, duplicates };
+}
+
 async function generateVideoPoster(posterWebp, posterJpeg, matchedPhoto) {
   let pipeline;
   if (matchedPhoto) {
@@ -128,39 +154,59 @@ async function generatePhotoThumb(srcPath, thumbWebp, thumbJpeg, fullWebp) {
   await fs.writeFile(thumbJpeg, thumbBuffer);
 }
 
+// Sources are themselves named photo-NNN / video-NNN from previous runs, so a
+// direct rename can overwrite a file that has not been processed yet. Park
+// everything on a staging name first, then fill the final slots.
+async function renameIntoSlots(sortedPaths, destFor) {
+  const staged = [];
+  for (let i = 0; i < sortedPaths.length; i++) {
+    const temp = `${sortedPaths[i]}.staging-${i}`;
+    await fs.rename(sortedPaths[i], temp);
+    staged.push(temp);
+  }
+
+  const normalized = [];
+  for (let i = 0; i < staged.length; i++) {
+    const { id, dest } = destFor(i);
+    await fs.rename(staged[i], dest);
+    normalized.push({ id, path: dest });
+  }
+  return normalized;
+}
+
 async function normalizePhotos(existingPhotos) {
   const sorted = await sortByTimestamp(existingPhotos);
 
-  const normalized = [];
-  for (let i = 0; i < sorted.length; i++) {
-    const src = sorted[i];
-    const ext = path.extname(src).toLowerCase() === ".png" ? ".jpeg" : ".jpeg";
+  return renameIntoSlots(sorted, (i) => {
     const id = `photo-${String(i + 1).padStart(3, "0")}`;
-    const dest = path.join(galleryDir, `${id}${ext}`);
-
-    if (path.resolve(src) !== path.resolve(dest)) {
-      await fs.rename(src, dest);
-    }
-    normalized.push({ id, path: dest, ext });
-  }
-  return normalized;
+    return { id, dest: path.join(galleryDir, `${id}.jpeg`) };
+  });
 }
 
 async function normalizeVideos(existingVideos) {
   const sorted = await sortByTimestamp(existingVideos);
 
-  const normalized = [];
-  for (let i = 0; i < sorted.length; i++) {
-    const src = sorted[i];
+  return renameIntoSlots(sorted, (i) => {
     const id = `video-${String(i + 1).padStart(3, "0")}`;
-    const dest = path.join(gallery2Dir, `${id}.mp4`);
+    return { id, dest: path.join(gallery2Dir, `${id}.mp4`) };
+  });
+}
 
-    if (path.resolve(src) !== path.resolve(dest)) {
-      await fs.rename(src, dest);
-    }
-    normalized.push({ id, path: dest });
+// Removes derivatives left behind when the media set shrinks. Only touches
+// files whose name is a generated id, so unrelated assets and the nested
+// thumbs/posters directories are left alone.
+async function pruneDerived(dir, keepIds) {
+  const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+
+    const match = entry.name.match(/^((?:photo|video)-\d{3})\.(?:webp|jpe?g)$/i);
+    if (!match || keepIds.has(match[1])) continue;
+
+    const target = path.join(dir, entry.name);
+    await fs.rm(target, { force: true });
+    console.log(`Pruned stale ${path.relative(srcDir, target)}`);
   }
-  return normalized;
 }
 
 async function embedManifestInHtml(manifest) {
@@ -190,12 +236,22 @@ async function main() {
   const galleryVideos = await listMediaFiles(galleryDir, VIDEO_EXT);
   const gallery2Videos = await listMediaFiles(gallery2Dir, VIDEO_EXT);
 
-  const allVideos = [...galleryVideos, ...gallery2Videos];
+  const photoSet = await dedupeByContent(galleryPhotos);
+  const videoSet = await dedupeByContent([...galleryVideos, ...gallery2Videos]);
 
-  console.log(`Found ${galleryPhotos.length} photos, ${allVideos.length} videos`);
+  for (const dup of [...photoSet.duplicates, ...videoSet.duplicates]) {
+    console.log(
+      `Dropping ${path.relative(srcDir, dup.path)} — identical to ${path.relative(srcDir, dup.original)}`
+    );
+    await fs.rm(dup.path, { force: true });
+  }
 
-  const sortedPhotoPaths = await sortByTimestamp(galleryPhotos);
-  const sortedVideoPaths = await sortByTimestamp(allVideos);
+  console.log(
+    `Found ${photoSet.unique.length} photos, ${videoSet.unique.length} videos`
+  );
+
+  const sortedPhotoPaths = await sortByTimestamp(photoSet.unique);
+  const sortedVideoPaths = await sortByTimestamp(videoSet.unique);
 
   const photoMeta = await Promise.all(
     sortedPhotoPaths.map(async (filePath) => {
@@ -261,6 +317,11 @@ async function main() {
       title: "iMusafir Video",
     });
   }
+
+  const photoIds = new Set(photos.map((photo) => photo.id));
+  await pruneDerived(galleryDir, photoIds);
+  await pruneDerived(thumbsDir, photoIds);
+  await pruneDerived(postersDir, new Set(videos.map((video) => video.id)));
 
   await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2));
   await embedManifestInHtml(manifest);

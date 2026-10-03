@@ -510,13 +510,12 @@ const Imusafir = (function () {
   };
 
   const DELEGATION_INTEREST_LABELS = {
-    "cocreate-la-2026": "CoCreate, Los Angeles",
     "indonesia-2026": "Indonesia Business, Trade and Luxury Delegation",
     "boss-lady-retreat-2026": "Two-Week Boss Lady Retreat",
     "umrah-2027": "Month-Long Umrah Experience",
     "china-expo-2027": "China Expo and Business Delegation",
-    "outdoor-wellness": "Outdoor Wellness Pilot (Participant / Volunteer / Referral)",
-    "outdoor-wellness-sponsor": "Outdoor Wellness — Founding Sponsor / Partner",
+    "trade-buyer": "Global Trade Desk — Buyer Inquiry",
+    "trade-seller": "Global Trade Desk — Seller Inquiry",
   };
 
   const DELEGATION_PACKAGE_LABELS = {
@@ -541,8 +540,8 @@ const Imusafir = (function () {
     return "";
   };
 
-  const isOutdoorWellnessInterest = (interest) =>
-    interest === "outdoor-wellness" || interest === "outdoor-wellness-sponsor";
+  const isTradeDeskInterest = (interest) =>
+    interest === "trade-buyer" || interest === "trade-seller";
 
   const applyContactFormParams = () => {
     const form = document.getElementById("contact-form");
@@ -567,7 +566,7 @@ const Imusafir = (function () {
     }
 
     const resolvedInterest = interest || interestSelect?.value || "";
-    if (packageSelect && isOutdoorWellnessInterest(resolvedInterest) && !pkg) {
+    if (packageSelect && isTradeDeskInterest(resolvedInterest) && !pkg) {
       packageSelect.value = "not-sure";
     }
 
@@ -590,7 +589,7 @@ const Imusafir = (function () {
     const messageField = document.getElementById("contact-message");
     const defaultMessagePlaceholder =
       messageField?.getAttribute("placeholder") ||
-      "Share your goals for a delegation, Outdoor Wellness, or sponsorship — and any questions you have...";
+      "Share your goals for a delegation or a trade inquiry — and any questions you have...";
 
     if (subjectInput) {
       subjectInput.addEventListener("input", () => {
@@ -615,9 +614,9 @@ const Imusafir = (function () {
       note.classList.toggle("hidden", packageSelect.value !== "legacy-companion-pass");
     };
 
-    const updateWellnessFormState = () => {
+    const updateTradeFormState = () => {
       const interest = interestSelect?.value || "";
-      const wellness = isOutdoorWellnessInterest(interest);
+      const wellness = isTradeDeskInterest(interest);
       const packageField = document.getElementById("delegation-package-field");
       const interestPackageRow = document.getElementById("interest-package-row");
       const companionNote = document.getElementById("companion-package-note");
@@ -657,13 +656,13 @@ const Imusafir = (function () {
 
       if (messageField) {
         messageField.placeholder = wellness
-          ? "Tell us if you want to participate, volunteer, refer someone, or explore sponsorship..."
+          ? "Tell us the product, the quantity or capacity, and the market you have in mind..."
           : defaultMessagePlaceholder;
       }
     };
 
     interestSelect?.addEventListener("change", () => {
-      updateWellnessFormState();
+      updateTradeFormState();
       updateSubjectFromSelections();
       updateCompanionPackageNote();
     });
@@ -671,7 +670,7 @@ const Imusafir = (function () {
       updateSubjectFromSelections();
       updateCompanionPackageNote();
     });
-    updateWellnessFormState();
+    updateTradeFormState();
     updateCompanionPackageNote();
   };
 

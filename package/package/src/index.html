@@ -49,42 +49,67 @@
     <link rel="preload" href="assets/fonts/playfair-display-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/great-vibes-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/fonts.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=20260810owhome23">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261003hero">
     <link rel="stylesheet" href="assets/icons/fontawesome/css/all.min.css">
     <link rel="preload" href="assets/vendor/swiper/swiper-bundle.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css"></noscript>
-    <script>
-    (function () {
-        try {
-            if (sessionStorage.getItem("imusafir-opening-seen") === "1") {
-                document.documentElement.classList.add("opening-intro-skip");
-            }
-        } catch (e) {}
-    })();
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://imusafir.com/#organization",
+      "name": "iMUSAFIR GLOBAL",
+      "alternateName": "iMusafir",
+      "url": "https://imusafir.com/",
+      "logo": "https://imusafir.com/assets/images/logo-dark.png",
+      "description": "iMusafir connects entrepreneurs, professionals, and investors through curated international business and luxury travel experiences.",
+      "slogan": "Experiences. Connections. Legacy.",
+      "foundingDate": "2026",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "12425 River Ridge Blvd #2",
+        "addressLocality": "Burnsville",
+        "addressRegion": "MN",
+        "postalCode": "55337",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-612-707-7177",
+        "contactType": "sales",
+        "url": "https://imusafir.com/contact.html",
+        "areaServed": "Worldwide",
+        "availableLanguage": "English"
+      },
+      "sameAs": [
+        "https://x.com/iMusafirGlobal",
+        "https://www.facebook.com/profile.php?id=61590921115006",
+        "https://www.instagram.com/imusafir.global/",
+        "https://www.tiktok.com/@imusafir.com"
+      ]
+    }
     </script>
-	
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://imusafir.com/#website",
+      "url": "https://imusafir.com/",
+      "name": "iMUSAFIR GLOBAL",
+      "publisher": { "@id": "https://imusafir.com/#organization" },
+      "inLanguage": "en"
+    }
+    </script>
 </head>
 
 <body id="bg" class="selection:bg-[#484848] selection:text-white">
     
 <!-- LOADING AREA START ===== -->
-<div class="loading-area opening-intro" id="opening-intro" aria-hidden="true">
+<div class="loading-area" aria-hidden="true">
     <div class="loading-box"></div>
-    <div class="opening-intro__media">
-        <video class="opening-intro__video" playsinline muted autoplay preload="auto">
-            <source src="assets/video/opening.webm" type="video/webm">
-            <source src="assets/video/opening.mp4" type="video/mp4">
-        </video>
-    </div>
 </div>
-<script>
-(function () {
-    if (document.documentElement.classList.contains("opening-intro-skip")) {
-        var el = document.getElementById("opening-intro");
-        if (el) el.remove();
-    }
-})();
-</script>
 <!-- LOADING AREA  END ====== -->
 
 <!-- Curser Pointer -->
@@ -93,19 +118,19 @@
 <button type="button" class="info-tab-trigger toggle-nav-btn" data-drawer="#offcanvas-right" data-drawer-placement="right" aria-label="Open invitation panel">Info</button>
 	<div class="page-wraper">
 	
-        <header class="site-header site-header--brand sticky-header absolute left-3 right-3 top-3 lg:left-8.75 lg:right-8.75 lg:top-8.75 duration-500 z-999">
+        <header class="site-header site-header--brand sticky-header absolute left-3 right-3 top-3 lg:left-12 lg:right-12 lg:top-5 duration-500 z-999">
     <div class="main-bar-wraper">
-        <div class="w-full min-h-18 lg:min-h-20 px-4 lg:px-10 flex items-center justify-between">
+        <div class="w-full min-h-14 lg:min-h-16 px-4 lg:px-6 flex items-center justify-between">
             <div class="flex relative w-full items-center">
-                <div class="flex items-center relative z-9 h-16 lg:h-20 shrink-0">
+                <div class="flex items-center relative z-9 h-12 lg:h-14 shrink-0">
                     <a href="index.html" class="brand-logo" aria-label="iMUSAFIR GLOBAL home">
                         <picture>
-                            <source type="image/webp" srcset="assets/images/logo-dark.webp?v=7 283w, assets/images/logo-dark@2x.webp?v=7 567w, assets/images/logo-dark@3x.webp?v=7 850w" sizes="(min-width: 992px) 3.75rem, 2.9rem">
-                            <img src="assets/images/logo-dark.png?v=7" srcset="assets/images/logo-dark.png?v=7 283w, assets/images/logo-dark@2x.png?v=7 567w, assets/images/logo-dark@3x.png?v=7 850w" sizes="(min-width: 992px) 3.75rem, 2.9rem" alt="iMUSAFIR GLOBAL" width="283" height="341" decoding="async" fetchpriority="high">
+                            <source type="image/webp" srcset="assets/images/logo-dark.webp?v=7 283w, assets/images/logo-dark@2x.webp?v=7 567w, assets/images/logo-dark@3x.webp?v=7 850w" sizes="(min-width: 992px) 2.75rem, 2.25rem">
+                            <img src="assets/images/logo-dark.png?v=7" srcset="assets/images/logo-dark.png?v=7 283w, assets/images/logo-dark@2x.png?v=7 567w, assets/images/logo-dark@3x.png?v=7 850w" sizes="(min-width: 992px) 2.75rem, 2.25rem" alt="iMUSAFIR GLOBAL" width="283" height="341" decoding="async" fetchpriority="high">
                         </picture>
                     </a>
                 </div>
-                <button class="xmenu-toggler lg:hidden float-right mt-2 mb-2 md:ml-7 ml-4 size-11 relative cursor-pointer max-lg:order-1 max-lg:ms-auto" type="button" aria-label="Open menu">
+                <button class="xmenu-toggler lg:hidden float-right md:ml-7 ml-4 size-11 relative cursor-pointer max-lg:order-1 max-lg:ms-auto" type="button" aria-label="Open menu">
                     <span class="block absolute left-2.5 h-0.5 rounded-px bg-heading duration-300 top-3.25 w-5.5"></span>
                     <span class="block absolute left-2.5 h-0.5 rounded-px bg-heading duration-0 top-5.5 w-6.25"></span>
                     <span class="block absolute left-2.5 h-0.5 rounded-px bg-heading duration-300 top-8 w-4"></span>
@@ -115,34 +140,34 @@
                     <div class="flex items-center relative z-9 py-6.25 lg:hidden">
                         <a href="index.html" class="brand-logo" aria-label="iMUSAFIR GLOBAL home">
                             <picture>
-                            <source type="image/webp" srcset="assets/images/logo-dark.webp?v=7 283w, assets/images/logo-dark@2x.webp?v=7 567w, assets/images/logo-dark@3x.webp?v=7 850w" sizes="(min-width: 992px) 3.75rem, 2.9rem">
-                            <img src="assets/images/logo-dark.png?v=7" srcset="assets/images/logo-dark.png?v=7 283w, assets/images/logo-dark@2x.png?v=7 567w, assets/images/logo-dark@3x.png?v=7 850w" sizes="(min-width: 992px) 3.75rem, 2.9rem" alt="iMUSAFIR GLOBAL" width="283" height="341" decoding="async" fetchpriority="high">
+                            <source type="image/webp" srcset="assets/images/logo-dark.webp?v=7 283w, assets/images/logo-dark@2x.webp?v=7 567w, assets/images/logo-dark@3x.webp?v=7 850w" sizes="(min-width: 992px) 2.75rem, 2.25rem">
+                            <img src="assets/images/logo-dark.png?v=7" srcset="assets/images/logo-dark.png?v=7 283w, assets/images/logo-dark@2x.png?v=7 567w, assets/images/logo-dark@3x.png?v=7 850w" sizes="(min-width: 992px) 2.75rem, 2.25rem" alt="iMUSAFIR GLOBAL" width="283" height="341" decoding="async" fetchpriority="high">
                         </picture>
                         </a>
                     </div>
                     <ul class="lg:flex flex-wrap navbar-nav">
                         <li class="lg:inline-block block max-lg:border-b max-lg:border-white/10 relative group">
-                            <a class="lg:py-6 py-3 xl:px-5 lg:px-3 relative lg:inline-block block" href="index.html">
+                            <a class="lg:py-3 py-3 xl:px-4 lg:px-3 relative lg:inline-block block" href="index.html">
                                 <span class="inline-block">Home</span>
                             </a>
                         </li>
                         <li class="lg:inline-block block max-lg:border-b max-lg:border-white/10 relative group">
-                            <a class="lg:py-6 py-3 xl:px-5 lg:px-3 relative lg:inline-block block" href="gallery.html">
+                            <a class="lg:py-3 py-3 xl:px-4 lg:px-3 relative lg:inline-block block" href="gallery.html">
                                 <span class="inline-block">Gallery</span>
                             </a>
                         </li>
                         <li class="lg:inline-block block max-lg:border-b max-lg:border-white/10 relative group">
-                            <a class="lg:py-6 py-3 xl:px-5 lg:px-3 relative lg:inline-block block" href="indonesia-2026.html">
+                            <a class="lg:py-3 py-3 xl:px-4 lg:px-3 relative lg:inline-block block" href="indonesia-2026.html">
                                 <span class="inline-block">Events</span>
                             </a>
                         </li>
                         <li class="lg:inline-block block max-lg:border-b max-lg:border-white/10 relative group">
-                            <a class="lg:py-6 py-3 xl:px-5 lg:px-3 relative lg:inline-block block" href="outdoor-wellness.html">
-                                <span class="inline-block">Outdoor Wellness</span>
+                            <a class="lg:py-3 py-3 xl:px-4 lg:px-3 relative lg:inline-block block" href="trade-inquiries.html">
+                                <span class="inline-block">Trade Desk</span>
                             </a>
                         </li>
                         <li class="lg:inline-block block max-lg:border-b max-lg:border-white/10 relative group">
-                            <a class="lg:py-6 py-3 xl:px-5 lg:px-3 relative lg:inline-block block" href="contact.html">
+                            <a class="lg:py-3 py-3 xl:px-4 lg:px-3 relative lg:inline-block block" href="contact.html">
                                 <span class="inline-block">Contact</span>
                             </a>
                         </li>
@@ -157,7 +182,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="hidden lg:flex items-center shrink-0 z-9 h-20 xl:pl-6 ml-auto">
+                <div class="hidden lg:flex items-center shrink-0 z-9 h-14 xl:pl-5 ml-auto">
                     <a href="contact.html" class="site-button butn-bg-shape">Join the Network</a>
                 </div>
             </div>
@@ -173,15 +198,15 @@
                     <!-- Hero — Positioning First -->
                     <section class="hero-positioning relative flex flex-col" aria-label="Hero">
                         <div class="hero-positioning__bg" aria-hidden="true"></div>
+                        <div class="hero-positioning__orb hero-positioning__orb--a" aria-hidden="true"></div>
+                        <div class="hero-positioning__orb hero-positioning__orb--b" aria-hidden="true"></div>
+                        <div class="hero-positioning__grain" aria-hidden="true"></div>
+                        <div class="hero-positioning__veil" aria-hidden="true"></div>
                         <div class="relative z-2 flex-1 flex flex-col justify-center w-full min-h-0">
                             <div class="container hero-positioning__container mx-auto px-5 md:px-10 xl:px-17.5 flex-1 flex flex-col justify-center max-w-[90rem] min-h-0">
                                 <div class="hero-positioning__layout">
                                     <div class="hero-positioning__copy">
-                                        <div class="hero-positioning__brand brand-lockup" aria-hidden="true">
-                                            <span class="brand-wordmark">iMUSAFIR</span>
-                                            <span class="brand-global">GLOBAL</span>
-                                        </div>
-                                        <span class="hero-positioning__gold-rule" aria-hidden="true"></span>
+                                        <p class="hero-positioning__kicker">Private global network</p>
                                         <h1 class="hero-positioning__headline">
                                             <span class="hero-positioning__headline-line" style="--line-delay: 0.05s">Your next opportunity</span>
                                             <span class="hero-positioning__headline-line" style="--line-delay: 0.1s">isn’t on the map.</span>
@@ -193,7 +218,9 @@
                                             <a href="indonesia-2026.html" class="site-button butn-bg-shape">Explore Events</a>
                                             <a href="contact.html" class="site-button outline">Join the Network</a>
                                         </div>
+                                        <p class="hero-positioning__note">Next delegation · Indonesia 2026</p>
                                     </div>
+                                    <div class="hero-positioning__stage">
                                     <div class="hero-positioning__lottie swiper hero-lottie-swiper" aria-hidden="true">
                                         <div class="swiper-wrapper">
                                             <div class="swiper-slide">
@@ -206,6 +233,7 @@
                                                 <div class="hero-positioning__lottie-item" data-lottie="assets/lottie/hero-clip-3.json"></div>
                                             </div>
                                         </div>
+                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -236,149 +264,136 @@
                     <!-- Hero End -->
 
                     <!--POPULAR DESTINATION SECTION START-->
-                    <div id="experiences" class="relative overflow-hidden section-pad section-light section-divider bg-contain bg-[bottom_center] bg-repeat-x">
+                    <div id="experiences" class="relative overflow-hidden section-pad section-light section-divider">
     <div class="container">
-        <!-- TITLE START-->
-        <div class="text-center max-w-150 mx-auto md:mb-15 mb-7.5">
-            <h2 class="xl:text-46 md:text-40 text-3xl mb-2.5"><span class="text-citrusyellow">Global </span>Destinations</h2>
+        <div class="section-head">
+            <p class="section-head__eyebrow">Destinations</p>
+            <h2 class="xl:text-46 md:text-40 text-3xl">Global <span class="text-citrusyellow">Markets</span></h2>
             <p class="text-base text-bodycolor">Curated business delegations across the world's most dynamic markets</p>
-            <div class="-mt-7">
-                <img src="assets/images/background/Title-Separator.png" alt="Image" class="w-117.5 inline-block" width="470" height="70">
-            </div>
+            <span class="section-head__rule" aria-hidden="true"></span>
         </div>
-        <!-- TITLE END-->
         <div >
             <div class="swiper reviewtwo-slider !relative !z-1 !-mt-7.5 xl:!pb-29 !pb-22.5">
-                <div class="swiper-wrapper pt-7.5">
+                <div class="swiper-wrapper pt-2">
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic1.webp" type="image/webp"><img src="assets/images/destinations/style1/pic1.jpg" width="309" height="500" alt="Dubai" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="dubai.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic1.webp" type="image/webp"><img src="assets/images/destinations/style1/pic1.jpg" width="309" height="500" alt="Dubai" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Dubai</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">United Arab Emirates</span>
+                                <h3 class="dest-card__name">Dubai</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic2.webp" type="image/webp"><img src="assets/images/destinations/style1/pic2.jpg" width="309" height="500" alt="Singapore" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="singapore.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic2.webp" type="image/webp"><img src="assets/images/destinations/style1/pic2.jpg" width="309" height="500" alt="Singapore" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Singapore</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">Southeast Asia</span>
+                                <h3 class="dest-card__name">Singapore</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic3.webp" type="image/webp"><img src="assets/images/destinations/style1/pic3.jpg" width="309" height="500" alt="Indonesia" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="indonesia.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic3.webp" type="image/webp"><img src="assets/images/destinations/style1/pic3.jpg" width="309" height="500" alt="Indonesia" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Indonesia</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">Southeast Asia</span>
+                                <h3 class="dest-card__name">Indonesia</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic4.webp" type="image/webp"><img src="assets/images/destinations/style1/pic4.jpg" width="309" height="500" alt="Shanghai" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="shanghai.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic4.webp" type="image/webp"><img src="assets/images/destinations/style1/pic4.jpg" width="309" height="500" alt="Shanghai" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Shanghai</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">China</span>
+                                <h3 class="dest-card__name">Shanghai</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic5.webp" type="image/webp"><img src="assets/images/destinations/style1/pic5.jpg" width="309" height="500" alt="China" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="china.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic5.webp" type="image/webp"><img src="assets/images/destinations/style1/pic5.jpg" width="309" height="500" alt="China" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">China</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">East Asia</span>
+                                <h3 class="dest-card__name">China</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic6.webp" type="image/webp"><img src="assets/images/destinations/style1/pic6.jpg" width="309" height="500" alt="Thailand" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="thailand.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic6.webp" type="image/webp"><img src="assets/images/destinations/style1/pic6.jpg" width="309" height="500" alt="Thailand" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Thailand</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">Southeast Asia</span>
+                                <h3 class="dest-card__name">Thailand</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic7.webp" type="image/webp"><img src="assets/images/destinations/style1/pic7.jpg" width="309" height="500" alt="Turkey" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="turkey.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic7.webp" type="image/webp"><img src="assets/images/destinations/style1/pic7.jpg" width="309" height="500" alt="Turkey" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Turkey</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">Europe &amp; Asia</span>
+                                <h3 class="dest-card__name">Turkey</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic8.webp" type="image/webp"><img src="assets/images/destinations/style1/pic8.jpg" width="309" height="500" alt="Albania" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="albania.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic8.webp" type="image/webp"><img src="assets/images/destinations/style1/pic8.jpg" width="309" height="500" alt="Albania" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Albania</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">Europe</span>
+                                <h3 class="dest-card__name">Albania</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic9.webp" type="image/webp"><img src="assets/images/destinations/style1/pic9.jpg" width="309" height="500" alt="Kenya" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="kenya.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic9.webp" type="image/webp"><img src="assets/images/destinations/style1/pic9.jpg" width="309" height="500" alt="Kenya" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Kenya</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">East Africa</span>
+                                <h3 class="dest-card__name">Kenya</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <div class="swiper-slide">
-                        <div class="relative z-1 group">
-                            <div class="rounded-3xl overflow-hidden">
-                                <a href="contact.html"><picture><source srcset="assets/images/destinations/style1/pic10.webp" type="image/webp"><img src="assets/images/destinations/style1/pic10.jpg" width="309" height="500" alt="Nigeria" class="w-full h-125 object-cover object-center" loading="lazy" decoding="async"></picture></a>
+                        <a href="nigeria.html" class="dest-card">
+                            <div class="dest-card__media">
+                                <picture><source srcset="assets/images/destinations/style1/pic10.webp" type="image/webp"><img src="assets/images/destinations/style1/pic10.jpg" width="309" height="500" alt="Nigeria" loading="lazy" decoding="async"></picture>
                             </div>
-                            <div>
-                                <h3 class="text-28"><a href="contact.html" class="block text-primary bg-white text-center p-5 rounded-3xl absolute left-0 right-0 -bottom-px duration-500 group-hover:text-white group-hover:bg-primary">Nigeria</a></h3>
+                            <div class="dest-card__overlay">
+                                <span class="dest-card__region">West Africa</span>
+                                <h3 class="dest-card__name">Nigeria</h3>
+                                <span class="dest-card__cta">Explore destination</span>
                             </div>
-                            <div class="absolute -z-1 top-0 left-1/2 -translate-x-1/2 duration-500 group-hover:-top-7.5">
-                                <img src="assets/images/destinations/hotballon-right.png" alt="image" width="155" height="233" class="w-full max-w-75 mx-auto block duration-500">
-                            </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div class="swiper-button-next"></div>
@@ -386,8 +401,6 @@
             </div>
         </div> 
     </div>
-    <div class="absolute -left-28.75 top-2/5 w-57.5 opacity-50 animate-slide-top2 max-md:hidden" aria-hidden="true"><img src="assets/images/hotballon-Left.png" alt="" width="233" height="333"></div>
-    <div class="absolute -right-13.75 top-2/5 w-27.5 animate-slide-top max-md:hidden" aria-hidden="true"><img src="assets/images/hotballon-right.png" alt=""  width="110" height="166"></div>
 </div>
                     <!--POPULAR DESTINATION SECTION END-->
 
@@ -398,17 +411,19 @@
             <div class="xl:col-span-5 lg:col-span-7 col-span-12 px-3.75">
                 <div class="2xl:mb-30 mb-10 relative">
                     <!-- TITLE START-->
-                    <div class="text-left mb-0">
+                    <div class="section-head section-head--left mb-0">
+                        <p class="section-head__eyebrow">The network</p>
                         <h2 class="xl:text-46 md:text-40 text-3xl">Travel With <span class="text-citrusyellow">Purpose</span>. Connect With Opportunity.</h2>
                         <p class="mb-5 sm:pr-8.75 text-base">iMusafir connects entrepreneurs, professionals, and investors through curated international business and luxury travel experiences. We help people discover opportunities, build global connections, and explore the world with purpose.
                         </p>
+                        <span class="section-head__rule" aria-hidden="true"></span>
                     </div>
                     <!-- TITLE END-->
                     <div class="mb-5 flex max-sm:flex-wrap">
-                        <div class="sm:w-35 w-full sm:h-51 h-40 p-2.25 bg-white rounded-3xl flex min-w-35 sm:mr-7.5 max-sm:mb-10">
-                            <div class="bg-primary shadow-[0px_4px_4px_rgba(0,0,0,0.25)] p-2.5 rounded-2xxl text-center flex flex-col items-center justify-center w-full">
-                                <span class="text-38 text-richblack font-black block">24/7</span>
-                                <span class="text-white text-2xl font-title font-medium block">Guide Support</span>
+                        <div class="sm:w-35 w-full sm:h-51 h-40 p-2.25 bg-white/60 rounded-3xl flex min-w-35 sm:mr-7.5 max-sm:mb-10">
+                            <div class="purpose-metric p-2.5 rounded-2xxl text-center flex flex-col items-center justify-center w-full">
+                                <span class="purpose-metric__value text-38 font-black block">24/7</span>
+                                <span class="text-2xl font-title font-medium block">Guide Support</span>
                             </div> 
                         </div>
                         <div>
@@ -454,7 +469,7 @@
                 <div class="we-rec-images max-md:pb-10">
                     <div class="we-rec-badge">
                         <div class="we-rec-badge-plane">
-                            <img src="assets/images/plane1.png" alt="image" class="w-full" width="384" height="193" loading="lazy">
+                            <img src="assets/images/plane1.png" alt="" class="w-full" width="384" height="193" loading="lazy" aria-hidden="true">
                         </div>
                         <div class="we-rec-badge-card">
                             <h2 class="!font-display !font-black lg:!text-70 !text-6xl leading-none !text-secondary !mb-0 !text-shadow-[0px_4px_0px_var(--primary)] !mr-5">13</h2>
@@ -482,36 +497,40 @@
 </div>
                     <!--WE RECOMMEND SECTION END-->
 
-                    <!-- OUTDOOR WELLNESS INITIATIVE START -->
-                    <section id="outdoor-wellness" class="ow-hero ow-hero--home section-light section-divider" aria-labelledby="outdoor-wellness-heading">
-                        <div class="container">
-                            <div class="ow-hero__layout ow-hero__layout--home">
-                                <h2 id="outdoor-wellness-heading" class="text-center !mb-0 font-bold ow-hero__headline--banner">Adventure. <span class="text-citrusyellow">Wellness.</span> Community.</h2>
-                                <div class="ow-hero__body">
-                                    <div class="ow-hero__copy">
-                                        <p class="ow-hero__sub">A culturally inclusive hiking and camping pilot for Minnesota young adults — building confidence, connection, and belonging outdoors.</p>
-                                        <p class="ow-hero__meta">Launching Fall 2026 · Minnesota · Ages 18–34</p>
-                                        <div class="ow-hero__actions">
-                                            <a href="outdoor-wellness.html" class="site-button butn-bg-shape">Learn More</a>
-                                            <a href="contact.html?interest=outdoor-wellness" class="site-button outline">Join the Pilot</a>
-                                            <a href="contact.html?interest=outdoor-wellness-sponsor" class="site-button outline">Become a Sponsor</a>
-                                        </div>
-                                    </div>
-                                    <div class="ow-hero__lottie ow-section-lottie" data-lottie="assets/lottie/Wellness/people-do-sports.json" aria-hidden="true"></div>
+                    <!-- GLOBAL TRADE DESK START -->
+                    <section id="trade-desk" class="trade-desk-band section-divider xl:py-24 py-16" aria-labelledby="trade-desk-heading">
+                        <div class="container relative z-1">
+                            <div class="max-w-4xl mx-auto text-center">
+                                <div class="section-head">
+                                    <p class="section-head__eyebrow">Global Trade Desk</p>
+                                    <h2 id="trade-desk-heading" class="xl:text-46 md:text-40 text-3xl">Buyers. <span class="text-citrusyellow">Sellers.</span> Connected.</h2>
+                                    <p class="text-lg">iMUSAFIR connects qualified international buyers, sellers, suppliers, and distributors — and coordinates the commercial opportunity between them. China and Indonesia are the main sources, across raw materials, heavy machinery, and beauty and natural ingredients.</p>
+                                    <span class="section-head__rule" aria-hidden="true"></span>
+                                </div>
+                                <div class="trade-desk-band__markets">
+                                    <span class="trade-desk-chip"><span class="trade-desk-chip__flag trade-desk-chip__flag--cn" aria-hidden="true"><svg viewBox="0 0 24 16" focusable="false"><rect width="24" height="16" fill="#de2910"/><path fill="#ffde00" d="M6.2 2.35 7.05 4.9h2.7L8.57 6.48l.83 2.57-2.2-1.6-2.2 1.6.83-2.57L3.65 4.9h2.7z"/></svg></span> China</span>
+                                    <span class="trade-desk-chip"><span class="trade-desk-chip__flag trade-desk-chip__flag--id" aria-hidden="true"></span> Indonesia</span>
+                                    <span class="trade-desk-chip"><i class="fa-solid fa-globe" aria-hidden="true"></i> Global buyers</span>
+                                </div>
+                                <div class="flex flex-wrap justify-center gap-4">
+                                    <a href="trade-inquiries.html" class="site-button butn-bg-shape">Explore the Trade Desk</a>
+                                    <a href="trade-inquiries.html#buyer" class="site-button outline">I am a Buyer</a>
+                                    <a href="trade-inquiries.html#seller" class="site-button outline">I am a Seller</a>
                                 </div>
                             </div>
                         </div>
                     </section>
-                    <!-- OUTDOOR WELLNESS INITIATIVE END -->
+                    <!-- GLOBAL TRADE DESK END -->
                     
                     <!-- CLIENT LOGO SECTION START -->
-                    <div class="p-5 section-gold">
-    <div class="py-5">
+                    <div class="partners-strip">
+    <div class="py-3">
         <div class="container">
             <div class="grid grid-cols-12 items-center">
                 <div class="xl:col-span-3 col-span-12">
                     <div>
-                        <h2 class="!font-black !leading-[1] xl:text-46 md:text-40 text-3xl max-xl:mb-5 max-xl:text-center"><span class="!font-base text-citrusyellow block text-5xl !font-black">Trusted </span>Partners &amp; Collaborators</h2>
+                        <p class="partners-strip__kicker text-xs font-semibold uppercase tracking-[0.22em] mb-2 max-xl:text-center">Alliances</p>
+                        <h2 class="partners-strip__title !font-title !font-semibold !leading-[1.1] xl:text-36 md:text-3xl text-2xl max-xl:mb-5 max-xl:text-center">Trusted Partners &amp; Collaborators</h2>
                     </div>
                 </div>
                 <div class="xl:col-span-9 col-span-12">
@@ -581,155 +600,53 @@
                     <!-- CLIENT LOGO  SECTION End -->
                     
                     <!--WE OFFER SERVICES SECTION START-->
-                    <div class="services-offer section-light section-pad !pb-0 -mb-8 md:-mb-12 section-divider relative overflow-hidden before:absolute before:left-0 before:right-0 before:bottom-0 before:z-0 2xl:before:h-40 sm:before:h-28 before:h-0 before:bg-body-bg">
+                    <div class="services-offer services-offer--editorial section-light section-pad section-divider relative overflow-hidden">
     <div class="container">
-        <div class="relative z-1">
-            <div class="grid grid-cols-12">
-                <div class="lg:col-span-5 col-span-12 px-3.75 max-lg:hidden">
-                    <div class="relative z-1">
-                        <picture>
-                            <source srcset="assets/images/Left-Man-Image.webp" type="image/webp">
-                            <img class="block sm:ml-21.5 pb-17.5 animate-slide-left max-xl:-bottom-73 max-lg:bottom-0 max-xl:relative max-lg:[position:inherit] size-auto" src="assets/images/Left-Man-Image.png" alt="image" width="50" height="127" loading="lazy">
-                        </picture>
-                        <img class="absolute xl:bottom-0 lg:-bottom-60 bottom-10 left-0 size-auto" src="assets/images/travel-sites.png" alt="image" width="50" height="127" loading="lazy">
-                        <div class="img-bg-shade"></div>
-                    </div>
-                </div>
-                <div class="lg:col-span-7 col-span-12 px-3.75">
-                    <div class="trv-we-off-content">
-                        <div class="lg:mr-22.5 text-left mb-15 services-offer__intro">
-                            <h2 class="xl:text-46 md:text-40 text-3xl mb-2.5">We Offer Best <span class="text-citrusyellow">Services</span></h2>
-                            <p class="text-bodycolor mb-12.5 text-base">Unlocking Global Business Through Meaningful Travel. iMusafir delivers curated international business and luxury travel experiences for entrepreneurs and investors.</p>
-                        </div>
-                        <div class="grid grid-cols-12 gap-7.5 services-offer__grid">
-                            <div class="xl:col-span-4 md:col-span-6 col-span-12 mb-10 services-offer__item">
-                                <div class="relative text-center bg-white ml-3 rounded-tl-8xl rounded-br-8xl rounded-tr-2xl rounded-bl-2xl pt-8.75 px-4 pb-15 services-offer__card">
-                                    <div class="inline-block mb-7.5 services-offer__icon">
-                                        <span>
-                                            <img src="assets/images/trv-icon/ship.png" alt="Image" class="max-w-16 w-full inline-block" width="64" height="64" loading="lazy">
-                                        </span>
-                                    </div>
-                                    <div class="trv-icon-content">
-                                        <h4 class="mb-3.75 text-2xl">Business Immersion</h4>
-                                        <p class="p-text">Hands-on exposure to international markets, suppliers, and business ecosystems.</p>
-                                    </div>
-                                    <div class="relative services-offer__badge after:absolute after:-left-7 after:-top-10.25 after:size-0 after:border-t-[12px] after:border-t-transparent after:border-r-[12px] after:border-r-[#A8884A] after:border-b-[12px] after:border-b-transparent">
-                                        <div class="absolute -left-7 -bottom-15 size-0 border-b-[90px] border-b-[#C5A059] border-r-[80px] border-r-transparent">
-                                            <span class="trv-service-badge-label">Service</span>
-                                            <div class="text-2xl font-black text-white pl-2.5">01</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-4 md:col-span-6 col-span-12 mb-10 services-offer__item">
-                                <div class="relative text-center bg-white ml-3 rounded-tl-8xl rounded-br-8xl rounded-tr-2xl rounded-bl-2xl pt-8.75 px-4 pb-15 services-offer__card">
-                                    <div class="inline-block mb-7.5 services-offer__icon">
-                                        <span>
-                                            <img src="assets/images/trv-icon/plane-booking.png" alt="Image" class="max-w-16 w-full inline-block" width="64" height="64" loading="lazy">
-                                        </span>
-                                    </div>
-                                    <div class="trv-icon-content">
-                                        <h4 class="mb-3.75 text-2xl">Executive Networking</h4>
-                                        <p class="p-text">Connect with founders, investors, and industry leaders through curated events.</p>
-                                    </div>
-                                    <div class="relative services-offer__badge after:absolute after:-left-7 after:-top-10.25 after:size-0 after:border-t-[12px] after:border-t-transparent after:border-r-[12px] after:border-r-[#8A6F3E] after:border-b-[12px] after:border-b-transparent">
-                                        <div class="absolute -left-7 -bottom-15 size-0 border-b-[90px] border-b-[#D4B87A] border-r-[80px] border-r-transparent">
-                                            <span class="trv-service-badge-label">Service</span>
-                                            <div class="text-2xl font-black text-richblack pl-2.5">02</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-4 md:col-span-6 col-span-12 mb-10 services-offer__item">
-                                <div class="relative text-center bg-white ml-3 rounded-tl-8xl rounded-br-8xl rounded-tr-2xl rounded-bl-2xl pt-8.75 px-4 pb-15 services-offer__card">
-                                    <div class="inline-block mb-7.5 services-offer__icon">
-                                        <span>
-                                            <img src="assets/images/trv-icon/guide-icon.png" alt="Image" class="max-w-16 w-full inline-block" width="64" height="64" loading="lazy">
-                                        </span>
-                                    </div>
-                                    <div class="trv-icon-content">
-                                        <h4 class="mb-3.75 text-2xl">VIP Experiences</h4>
-                                        <p class="p-text">Premium travel, hospitality, and exclusive access throughout every delegation.</p>
-                                    </div>
-                                    <div class="relative services-offer__badge after:absolute after:-left-7 after:-top-10.25 after:size-0 after:border-t-[12px] after:border-t-transparent after:border-r-[12px] after:border-r-[#6B5630] after:border-b-[12px] after:border-b-transparent">
-                                        <div class="absolute -left-7 -bottom-15 size-0 border-b-[90px] border-b-[#A8884A] border-r-[80px] border-r-transparent">
-                                            <span class="trv-service-badge-label">Service</span>
-                                            <div class="text-2xl font-black text-white pl-2.5">03</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-4 md:col-span-6 col-span-12 mb-10 services-offer__item">
-                                <div class="relative text-center bg-white ml-3 rounded-tl-8xl rounded-br-8xl rounded-tr-2xl rounded-bl-2xl pt-8.75 px-4 pb-15 services-offer__card">
-                                    <div class="inline-block mb-7.5 services-offer__icon">
-                                        <span>
-                                            <img src="assets/images/trv-icon/ship.png" alt="Image" class="max-w-16 w-full inline-block" width="64" height="64" loading="lazy">
-                                        </span>
-                                    </div>
-                                    <div class="trv-icon-content">
-                                        <h4 class="mb-3.75 text-2xl">Global Market Access</h4>
-                                        <p class="p-text">Entry into emerging markets across Africa, America, and Asia.</p>
-                                    </div>
-                                    <div class="relative services-offer__badge after:absolute after:-left-7 after:-top-10.25 after:size-0 after:border-t-[12px] after:border-t-transparent after:border-r-[12px] after:border-r-[#A8884A] after:border-b-[12px] after:border-b-transparent">
-                                        <div class="absolute -left-7 -bottom-15 size-0 border-b-[90px] border-b-[#C5A059] border-r-[80px] border-r-transparent">
-                                            <span class="trv-service-badge-label">Service</span>
-                                            <div class="text-2xl font-black text-white pl-2.5">04</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-4 md:col-span-6 col-span-12 mb-10 services-offer__item">
-                                <div class="relative text-center bg-white ml-3 rounded-tl-8xl rounded-br-8xl rounded-tr-2xl rounded-bl-2xl pt-8.75 px-4 pb-15 services-offer__card">
-                                    <div class="inline-block mb-7.5 services-offer__icon">
-                                        <span>
-                                            <img src="assets/images/trv-icon/plane-booking.png" alt="Image" class="max-w-16 w-full inline-block" width="64" height="64" loading="lazy">
-                                        </span>
-                                    </div>
-                                    <div class="trv-icon-content">
-                                        <h4 class="mb-3.75 text-2xl">Entrepreneur Delegations</h4>
-                                        <p class="p-text">Organized group journeys designed for founders seeking global growth.</p>
-                                    </div>
-                                    <div class="relative services-offer__badge after:absolute after:-left-7 after:-top-10.25 after:size-0 after:border-t-[12px] after:border-t-transparent after:border-r-[12px] after:border-r-[#8A6F3E] after:border-b-[12px] after:border-b-transparent">
-                                        <div class="absolute -left-7 -bottom-15 size-0 border-b-[90px] border-b-[#D4B87A] border-r-[80px] border-r-transparent">
-                                            <span class="trv-service-badge-label">Service</span>
-                                            <div class="text-2xl font-black text-richblack pl-2.5">05</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="xl:col-span-4 md:col-span-6 col-span-12 mb-10 services-offer__item">
-                                <div class="relative text-center bg-white ml-3 rounded-tl-8xl rounded-br-8xl rounded-tr-2xl rounded-bl-2xl pt-8.75 px-4 pb-15 services-offer__card">
-                                    <div class="inline-block mb-7.5 services-offer__icon">
-                                        <span>
-                                            <img src="assets/images/trv-icon/guide-icon.png" alt="Image" class="max-w-16 w-full inline-block" width="64" height="64" loading="lazy">
-                                        </span>
-                                    </div>
-                                    <div class="trv-icon-content">
-                                        <h4 class="mb-3.75 text-2xl">Luxury Hospitality</h4>
-                                        <p class="p-text">Five-star accommodations and seamless logistics from arrival to departure.</p>
-                                    </div>
-                                    <div class="relative services-offer__badge after:absolute after:-left-7 after:-top-10.25 after:size-0 after:border-t-[12px] after:border-t-transparent after:border-r-[12px] after:border-r-[#6B5630] after:border-b-[12px] after:border-b-transparent">
-                                        <div class="absolute -left-7 -bottom-15 size-0 border-b-[90px] border-b-[#A8884A] border-r-[80px] border-r-transparent">
-                                            <span class="trv-service-badge-label">Service</span>
-                                            <div class="text-2xl font-black text-white pl-2.5">06</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="rounded-full 2xl:h-50 overflow-hidden max-lg:hidden">
-                            <picture>
-                                <source srcset="assets/images/landscape-pic.webp" type="image/webp">
-                                <img src="assets/images/landscape-pic.png" alt="image" class="w-full" width="726" height="199" loading="lazy">
-                            </picture>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="section-head">
+            <p class="section-head__eyebrow">What we arrange</p>
+            <h2 class="xl:text-46 md:text-40 text-3xl">The iMUSAFIR <span class="text-citrusyellow">Experience</span></h2>
+            <p class="text-bodycolor text-base">Unlocking global business through meaningful travel. Curated international experiences for entrepreneurs and investors.</p>
+            <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+        <div class="services-offer__grid">
+            <article class="svc-card">
+                <span class="svc-card__num">01</span>
+                <div class="svc-card__icon"><img src="assets/images/trv-icon/ship.png" alt="" width="64" height="64" loading="lazy" aria-hidden="true"></div>
+                <h4>Business Immersion</h4>
+                <p>Hands-on exposure to international markets, suppliers, and business ecosystems.</p>
+            </article>
+            <article class="svc-card">
+                <span class="svc-card__num">02</span>
+                <div class="svc-card__icon"><img src="assets/images/trv-icon/plane-booking.png" alt="" width="64" height="64" loading="lazy" aria-hidden="true"></div>
+                <h4>Executive Networking</h4>
+                <p>Connect with founders, investors, and industry leaders through curated events.</p>
+            </article>
+            <article class="svc-card">
+                <span class="svc-card__num">03</span>
+                <div class="svc-card__icon"><img src="assets/images/trv-icon/guide-icon.png" alt="" width="64" height="64" loading="lazy" aria-hidden="true"></div>
+                <h4>VIP Experiences</h4>
+                <p>Premium travel, hospitality, and exclusive access throughout every delegation.</p>
+            </article>
+            <article class="svc-card">
+                <span class="svc-card__num">04</span>
+                <div class="svc-card__icon"><img src="assets/images/trv-icon/ship.png" alt="" width="64" height="64" loading="lazy" aria-hidden="true"></div>
+                <h4>Global Market Access</h4>
+                <p>Entry into emerging markets across Africa, America, and Asia.</p>
+            </article>
+            <article class="svc-card">
+                <span class="svc-card__num">05</span>
+                <div class="svc-card__icon"><img src="assets/images/trv-icon/plane-booking.png" alt="" width="64" height="64" loading="lazy" aria-hidden="true"></div>
+                <h4>Entrepreneur Delegations</h4>
+                <p>Organized group journeys designed for founders seeking global growth.</p>
+            </article>
+            <article class="svc-card">
+                <span class="svc-card__num">06</span>
+                <div class="svc-card__icon"><img src="assets/images/trv-icon/guide-icon.png" alt="" width="64" height="64" loading="lazy" aria-hidden="true"></div>
+                <h4>Luxury Hospitality</h4>
+                <p>Five-star accommodations and seamless logistics from arrival to departure.</p>
+            </article>
         </div>
     </div>
-    <div class="absolute left-0 2xl:bottom-55 bottom-40 max-lg:hidden" aria-hidden="true"><img src="assets/images/building-1.png" alt="" width="301" height="640" loading="lazy"></div>
-    <div class="absolute md:right-0 sm:-right-20 -right-38 md:top-0 sm:-top-3 -top-12 max-lg:hidden" aria-hidden="true"><img src="assets/images/Right-top-plane.png" alt="" width="257" height="342" loading="lazy"></div>
 </div>
                     <!--WE OFFER SERVICES SECTION END-->
 
@@ -745,17 +662,17 @@
                 <div class="grid grid-cols-12">
                     <div class="xl:col-span-7 col-span-12 px-3.75">
                         <div>
-                            <!-- TITLE START-->
-                            <div class="md:max-w-100 max-w-[inherit] text-left lg:mb-15 mb-7.5">
-                                <h2 class="xl:text-46 md:text-40 text-3xl mb-3.5"><span class="text-citrusyellow">3 Easy Steps </span>to Join Your Next Delegation</h2>
+                            <div class="section-head section-head--left md:max-w-100 max-w-[inherit] lg:mb-15 mb-7.5">
+                                <p class="section-head__eyebrow">How it works</p>
+                                <h2 class="xl:text-46 md:text-40 text-3xl mb-3.5"><span class="text-citrusyellow">Three steps </span>to your next delegation</h2>
+                                <span class="section-head__rule" aria-hidden="true"></span>
                             </div>
-                            <!-- TITLE END-->
                             <div class="md:flex max-2xl:justify-center">
                                 <div class="md:mr-6 md:min-w-61.5 min-w-[inherit]">
                                     <div class="media">
 										<picture>
                                             <source srcset="assets/images/offer/pic1.webp" type="image/webp">
-                                            <img src="assets/images/offer/pic1.png" alt="Image" class="md:w-59 w-[calc(100%_-_12px)] h-66.5 object-cover object-center rounded-xl" width="236" height="266" loading="lazy">
+                                            <img src="assets/images/offer/pic1.png" alt="Founder reviewing her delegation application on a tablet" class="md:w-59 w-[calc(100%_-_12px)] h-66.5 object-cover object-center rounded-xl" width="236" height="266" loading="lazy">
                                         </picture>
 									</div>
                                     <div class="rounded-xl md:max-w-59 max-w-[inherit] p-5 pt-15 ml-3 -mt-11 bg-primary max-md:text-center max-md:mb-7.5">
@@ -778,7 +695,7 @@
                                             </div>
                                             <div class="sm:size-25 size-15 sm:min-w-25 min-w-15 bg-primary rounded-full flex items-center justify-center mr-0">
                                                 <div class="bg-richblack sm:size-22.5 size-12.5 sm:min-w-22.5 min-w-12.5 flex items-center justify-center rounded-full">
-                                                    <img src="assets/images/trv-icon/destination.png" alt="image" class="sm:max-w-12 max-w-7 w-full icon-gold" width="48" height="48" loading="lazy">
+                                                    <img src="assets/images/trv-icon/destination.png" alt="" class="sm:max-w-12 max-w-7 w-full icon-gold" width="48" height="48" loading="lazy" aria-hidden="true">
                                                 </div>
                                             </div>
                                         </div>
@@ -795,7 +712,7 @@
                                             </div>
                                             <div class="sm:size-25 size-15 sm:min-w-25 min-w-15 bg-primary rounded-full flex items-center justify-center mr-0">
                                                 <div class="bg-richblack sm:size-22.5 size-12.5 sm:min-w-22.5 min-w-12.5 flex items-center justify-center rounded-full">
-                                                    <img src="assets/images/trv-icon/make-payment.png" alt="image" class="sm:max-w-12 max-w-7 w-full icon-gold" width="48" height="48" loading="lazy">
+                                                    <img src="assets/images/trv-icon/make-payment.png" alt="" class="sm:max-w-12 max-w-7 w-full icon-gold" width="48" height="48" loading="lazy" aria-hidden="true">
                                                 </div>
                                             </div>
                                         </div>
@@ -812,7 +729,7 @@
                                             </div>
                                             <div class="sm:size-25 size-15 sm:min-w-25 min-w-15 bg-primary rounded-full flex items-center justify-center mr-0">
                                                 <div class="bg-richblack sm:size-22.5 size-12.5 sm:min-w-22.5 min-w-12.5 flex items-center justify-center rounded-full">
-                                                    <img src="assets/images/trv-icon/travelling.png" alt="image" class="sm:max-w-12 max-w-7 w-full icon-gold" width="48" height="48" loading="lazy">
+                                                    <img src="assets/images/trv-icon/travelling.png" alt="" class="sm:max-w-12 max-w-7 w-full icon-gold" width="48" height="48" loading="lazy" aria-hidden="true">
                                                 </div>
                                             </div>
                                         </div>
@@ -824,10 +741,10 @@
                     </div>
                     <div class="xl:col-span-5 col-span-12 px-3.75 pb-8 xl:pb-12 max-lg:hidden">
                         <div class="steps-hero-column">
-                            <img src="assets/images/hotballon-Left.png" alt="" class="w-17 absolute left-0 2xl:-bottom-106.25 bottom-8 animate-slide-top2" width="68" height="98" loading="lazy">
-                            <img src="assets/images/hotballon-right.png" alt="" class="sm:w-32 w-25 absolute sm:right-15 right-0 top-2.5 z-1" width="128" height="198" loading="lazy">
-                            <img src="assets/images/cloud-1.png" alt="" class="absolute z-2 w-2/5 -left-7.5 top-32 animate-smooth-up-down" width="204" height="169" loading="lazy">
-                            <img src="assets/images/cloud-2.png" alt="" class="absolute right-0 top-6 z-3 animate-smooth-up-down2" width="297" height="225" loading="lazy">
+                            <img src="assets/images/hotballon-Left.png" alt="" class="home-steps-decor w-17 absolute left-0 2xl:-bottom-106.25 bottom-8 animate-slide-top2" width="68" height="98" loading="lazy" aria-hidden="true">
+                            <img src="assets/images/hotballon-right.png" alt="" class="home-steps-decor sm:w-32 w-25 absolute sm:right-15 right-0 top-2.5 z-1" width="128" height="198" loading="lazy" aria-hidden="true">
+                            <img src="assets/images/cloud-1.png" alt="" class="home-steps-decor absolute z-2 w-2/5 -left-7.5 top-32 animate-smooth-up-down" width="204" height="169" loading="lazy" aria-hidden="true">
+                            <img src="assets/images/cloud-2.png" alt="" class="home-steps-decor absolute right-0 top-6 z-3 animate-smooth-up-down2" width="297" height="225" loading="lazy" aria-hidden="true">
                             <div class="steps-hero-wrap">
 								<picture>
                                     <source srcset="assets/images/Girl-Image.webp" type="image/webp">
@@ -959,20 +876,13 @@
                     <!--TESTIMONIAL SECTION START-->
                     <div class="section-gold section-pad section-divider relative overflow-hidden">
     <div class="container">
-        <div class="text-center max-w-150 mx-auto xl:mb-15 mb-0">
-            <h2 class="xl:text-46 md:text-40 text-3xl mb-2.5">Our Client<span class="text-citrusyellow"> Says!</span></h2>
+        <div class="section-head xl:mb-15 mb-8">
+            <p class="section-head__eyebrow">In the room</p>
+            <h2 class="xl:text-46 md:text-40 text-3xl">What founders <span class="text-citrusyellow">say</span></h2>
             <p class="text-base">Hear from entrepreneurs who joined our global delegations</p>
-            <div class="-mt-7">
-                <img src="assets/images/background/Title-Separator.png" alt="Image" class="w-117.5 inline-block" width="470" height="70" loading="lazy">
-            </div>
+            <span class="section-head__rule" aria-hidden="true"></span>
         </div>
         <div>
-            <div class="text-center relative font-bold 2xl:text-40xl/48 xl:text-30xl/48 lg:text-80 max-lg:mb-7.5 sm:text-6xl text-40 tracking-[0.12em] normal-case bg-clip-text 
-			[-webkit-text-fill-color:transparent] 
-			bg-[linear-gradient(to_bottom,#1C1915_15%,rgba(197,160,89,0.45)_60%,#F5E6C8_85%)]">
-                Testimonial
-                <img src="assets/images/airplane-takeoff1.png" alt="Image" class="absolute xl:-top-5 sm:-top-6 top-0 left-1/2 -translate-x-1/2 max-xl:w-[40%] max-md:w-[60%]" width="493" height="116" loading="lazy">
-            </div>
             <div class="relative">
                 <div class="swiper testimonial-content-sld">
                     <div class="swiper-wrapper">
@@ -1145,20 +1055,18 @@
             </div>
         </div>
     </div>
-    <div class="absolute -right-13.75 top-2/5 w-27.5 animate-slide-top"><img src="assets/images/hotballon-right.png" alt="image"></div>
 </div>
                     <!--TESTIMONIAL SECTION End-->
                     
 <!-- WOMEN STRATEGY STORIES START -->
 <section id="women-strategy-stories" class="women-strategy-stories bg-body-bg px-4 pt-8 pb-9 md:px-10 md:pt-12 md:pb-14 lg:px-20" aria-labelledby="women-strategy-heading">
     <div class="mx-auto max-w-[1440px]">
-        <header class="mb-5 md:mb-10 text-center max-w-3xl mx-auto">
+        <header class="section-head mb-5 md:mb-10">
+            <p class="section-head__eyebrow">Leadership</p>
             <h2 id="women-strategy-heading" class="women-strategy-stories__heading xl:text-46 md:text-40 text-3xl font-title font-semibold leading-[1.15] text-[#1C1915]">
                 Women Behind <span class="text-citrusyellow">iMUSAFIR</span>
             </h2>
-            <div class="mt-2 md:mt-3">
-                <img src="assets/images/background/Title-Separator.png" alt="" class="w-56 md:w-72 max-w-full inline-block" width="288" height="43" loading="lazy" aria-hidden="true">
-            </div>
+            <span class="section-head__rule" aria-hidden="true"></span>
         </header>
 
         <div class="women-strategy-stories__row flex flex-col items-start gap-3 md:gap-4 lg:flex-row lg:justify-center lg:items-start" data-women-stories>
@@ -1246,71 +1154,86 @@
                 
                 <!-- FOOTER START -->
                 <footer class="site-footer">
-    <div class="site-footer__brand">
-        <a href="index.html" class="site-footer__monogram" aria-label="iMUSAFIR GLOBAL">
-            <img src="assets/images/logo-dark.png" alt="iMUSAFIR monogram" width="88" height="88" loading="lazy">
-        </a>
-        <a href="index.html" class="brand-lockup brand-lockup--center brand-lockup--footer">
-            <span class="brand-wordmark">iMUSAFIR</span>
-            <span class="brand-global">GLOBAL</span>
-        </a>
-        <p class="brand-tagline">Experiences. Connections. Legacy.</p>
-        <ul class="site-footer__social">
-            <li><a href="https://x.com/iMusafirGlobal" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=61590921115006" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
-            <li><a href="https://www.instagram.com/imusafir.global/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
-            <li><a href="https://www.tiktok.com/@imusafir.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></li>
-        </ul>
-    </div>
-    <div class="container site-footer__grid">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-7 site-footer__columns">
-            <div class="lg:col-span-3 site-footer__links">
-                <h3>Explore</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="indonesia-2026.html">Indonesia 2026</a></li>
-                    <li><a href="outdoor-wellness.html">Outdoor Wellness</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+    <div class="container site-footer__inner">
+        <div class="site-footer__rule" aria-hidden="true">
+            <span></span>
+            <span class="site-footer__rule-mark"></span>
+            <span></span>
+        </div>
+        <div class="site-footer__top">
+            <div class="site-footer__brand">
+                <a href="index.html" class="site-footer__identity" aria-label="iMUSAFIR GLOBAL">
+                    <img src="assets/images/logo-dark.png" alt="" width="72" height="72" loading="lazy" class="site-footer__monogram">
+                    <span class="brand-lockup brand-lockup--footer">
+                        <span class="brand-wordmark">iMUSAFIR</span>
+                        <span class="brand-global">GLOBAL</span>
+                    </span>
+                </a>
+                <p class="site-footer__tagline">Experiences. Connections. Legacy.</p>
+                <p class="site-footer__lede">Private delegations that put founders, investors, and operators in the same room — across the markets that matter.</p>
+                <a href="contact.html" class="site-button butn-bg-shape site-footer__cta">Join the Network</a>
+                <ul class="site-footer__social">
+                    <li><a href="https://x.com/iMusafirGlobal" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a></li>
+                    <li><a href="https://www.facebook.com/profile.php?id=61590921115006" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                    <li><a href="https://www.instagram.com/imusafir.global/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href="https://www.tiktok.com/@imusafir.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></li>
                 </ul>
             </div>
-            <div class="lg:col-span-3 site-footer__links">
-                <h3>Destinations</h3>
-                <ul>
-                    <li><a href="contact.html">Dubai</a></li>
-                    <li><a href="contact.html">Singapore</a></li>
-                    <li><a href="contact.html">Indonesia</a></li>
-                    <li><a href="contact.html">Kenya</a></li>
-                    <li><a href="contact.html">Nigeria</a></li>
-                </ul>
-            </div>
-            <div class="lg:col-span-3 site-footer__links">
-                <h3>Legal</h3>
-                <ul>
-                    <li><a href="#">Terms &amp; Conditions</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="contact.html">Help</a></li>
-                </ul>
-            </div>
-            <div class="sm:col-span-2 lg:col-span-3">
-                <div class="site-footer__links">
-                    <h3>Contact</h3>
+            <nav class="site-footer__nav" aria-label="Footer">
+                <div class="site-footer__col">
+                    <h3 id="footer-explore">Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="indonesia-2026.html">Indonesia 2026</a></li>
+                        <li><a href="trade-inquiries.html">Trade Desk</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
                 </div>
-                <ul class="site-footer__contact">
-                    <li>
-                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                        <a href="tel:+16127077177">+1 (612) 707-7177</a>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                        <span>12425 River Ridge Blvd #2, Burnsville, MN 55337</span>
-                    </li>
-                </ul>
-            </div>
+                <div class="site-footer__col site-footer__col--destinations">
+                    <h3 id="footer-destinations">Destinations</h3>
+                    <ul>
+                        <li><a href="dubai.html">Dubai</a></li>
+                        <li><a href="singapore.html">Singapore</a></li>
+                        <li><a href="indonesia.html">Indonesia</a></li>
+                        <li><a href="shanghai.html">Shanghai</a></li>
+                        <li><a href="china.html">China</a></li>
+                        <li><a href="thailand.html">Thailand</a></li>
+                        <li><a href="turkey.html">Turkey</a></li>
+                        <li><a href="albania.html">Albania</a></li>
+                        <li><a href="kenya.html">Kenya</a></li>
+                        <li><a href="nigeria.html">Nigeria</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col site-footer__col--contact">
+                    <h3 id="footer-contact">Contact</h3>
+                    <ul class="site-footer__contact">
+                        <li>
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <a href="tel:+16127077177">+1 (612) 707-7177</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <a href="contact.html#contact-details">Send a message</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>12425 River Ridge Blvd #2<br>Burnsville, MN 55337</span>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
         </div>
     </div>
     <div class="site-footer__bar">
-        <p>&copy; <span class="current-year">2026</span> iMUSAFIR GLOBAL. All Rights Reserved.</p>
+        <div class="container site-footer__bar-inner">
+            <p>&copy; <span class="current-year">2026</span> iMUSAFIR GLOBAL. All rights reserved.</p>
+            <ul class="site-footer__legal">
+                <li><a href="terms-conditions.html">Terms</a></li>
+                <li><a href="privacy-policy.html">Privacy</a></li>
+                <li><a href="contact.html">Help</a></li>
+            </ul>
+        </div>
     </div>
 </footer>
                 <!-- FOOTER END -->
@@ -1354,11 +1277,9 @@
 <script defer src="assets/js/dz.carousel.js?v=20260617"></script>
 <script defer src="assets/js/animation.js"></script>
 <script defer src="assets/js/custom.js?v=20260611"></script>
-<script defer src="assets/js/opening-intro.js?v=20260801a"></script>
 <script defer src="assets/js/jelly-explore-button.js?v=20260808c"></script>
 <script defer src="assets/js/women-strategy-stories.js"></script>
 <script defer src="assets/vendor/lottie/lottie.min.js"></script>
 <script defer src="assets/js/hero-lottie.js?v=20260801z"></script>
-<script defer src="assets/js/wellness-lottie.js?v=20260810b"></script>
 </body>
 </html>

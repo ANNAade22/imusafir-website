@@ -48,6 +48,9 @@ const STRIP_FROM_DIST = [
   "assets/images/mask-pic",
   "assets/images/search-icon",
   "assets/images/trv-testimonial",
+  // Only held the opening intro clip, which no page references since the intro
+  // was removed. Gallery videos live under assets/images/gallery-2.
+  "assets/video",
 ];
 
 async function walk(dir) {

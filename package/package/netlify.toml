@@ -8,11 +8,6 @@
   # Email notifications: Site configuration → Notifications → Form submission notifications.
   # Note: info@imusafir.com requires GoDaddy/Microsoft email + MX records on the domain.
 
-[[redirects]]
-  from = "/pricing.html"
-  to = "/indonesia-2026.html"
-  status = 302
-
 [[headers]]
   for = "/assets/*"
   [headers.values]

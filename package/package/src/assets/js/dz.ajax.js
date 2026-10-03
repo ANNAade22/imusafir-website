@@ -22,6 +22,45 @@ function isLocalPreview() {
   return host === 'localhost' || host === '127.0.0.1';
 }
 
+const FORM_MIN_FILL_MS = 2000;
+const FORM_COOLDOWN_MS = 45000;
+const FORM_COOLDOWN_KEY = 'imusafir-form-sent';
+
+function markFormStarted(form) {
+  const started = form.querySelector('[name="form-started"]');
+  if (started && !started.value) {
+    started.value = String(Date.now());
+  }
+}
+
+function isAutomatedTiming(form) {
+  const started = form.querySelector('[name="form-started"]');
+  const raw = started && started.value.trim();
+  if (!raw) return true;
+
+  const timestamp = Number(raw);
+  if (!Number.isFinite(timestamp)) return true;
+
+  return Date.now() - timestamp < FORM_MIN_FILL_MS;
+}
+
+function isSubmitCooldownActive() {
+  try {
+    const lastSent = Number(window.localStorage.getItem(FORM_COOLDOWN_KEY) || '0');
+    return lastSent > 0 && Date.now() - lastSent < FORM_COOLDOWN_MS;
+  } catch (error) {
+    return false;
+  }
+}
+
+function markSubmitCooldown() {
+  try {
+    window.localStorage.setItem(FORM_COOLDOWN_KEY, String(Date.now()));
+  } catch (error) {
+    // Ignore storage failures (private mode, blocked storage).
+  }
+}
+
 function validateContactForm(form) {
   const msgContainer = form.querySelector('.dzFormMsg');
   const honeypot = form.querySelector('[name="bot-field"]');
@@ -89,6 +128,7 @@ function encodeNetlifyFormBody(form) {
   const params = new URLSearchParams();
 
   for (const [key, value] of formData.entries()) {
+    if (key === 'form-started') continue;
     params.append(key, value);
   }
 
@@ -121,8 +161,10 @@ function submitToNetlify(form, msgContainer, onComplete) {
   })
     .then((response) => {
       if (response.ok) {
+        markSubmitCooldown();
         showFormMessage(msgContainer, 'Thank you! Your message has been sent. We will be in touch shortly.', true);
         form.reset();
+        markFormStarted(form);
 
         const subjectInput = form.querySelector('#contact-subject');
         if (subjectInput) {
@@ -156,6 +198,18 @@ function contactForm() {
         return;
       }
 
+      if (isSubmitCooldownActive()) {
+        showFormMessage(msgContainer, 'Please wait a moment before sending another message.', false);
+        return;
+      }
+
+      if (isAutomatedTiming(form)) {
+        showFormMessage(msgContainer, 'Thank you! Your message has been sent. We will be in touch shortly.', true);
+        form.reset();
+        markFormStarted(form);
+        return;
+      }
+
       ensureContactSubject(form);
       setSubmitButtonState(form, true);
 
@@ -172,5 +226,6 @@ function contactForm() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.dzForm').forEach(markFormStarted);
   contactForm();
 });

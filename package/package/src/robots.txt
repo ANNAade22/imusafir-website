@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /error-404.html
+
+Sitemap: https://imusafir.com/sitemap.xml
