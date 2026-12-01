@@ -745,9 +745,6 @@
   .h-11\.25 {
     height: calc(var(--spacing) * 11.25);
   }
-  .h-12 {
-    height: calc(var(--spacing) * 12);
-  }
   .h-14 {
     height: calc(var(--spacing) * 14);
   }
@@ -2784,11 +2781,6 @@
       display: inline-block;
     }
   }
-  .lg\:h-14 {
-    @media (width >= 992px) {
-      height: calc(var(--spacing) * 14);
-    }
-  }
   .lg\:h-47\.5 {
     @media (width >= 992px) {
       height: calc(var(--spacing) * 47.5);
@@ -4179,7 +4171,7 @@ input[type=number] {
 }
 .brand-logo img {
   display: block;
-  height: 2.25rem;
+  height: 2.65rem;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -4188,7 +4180,8 @@ input[type=number] {
 }
 @media (min-width: 992px) {
   .brand-logo img {
-    height: 2.75rem;
+    height: 3.15rem;
+    width: auto;
   }
 }
 .site-header.site-header--brand .brand-logo {
@@ -4286,7 +4279,14 @@ input[type=number] {
   position: relative;
   z-index: 1;
   border-radius: inherit;
-  min-height: 3.5rem;
+  min-height: 3.75rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+@media (min-width: 992px) {
+  .site-header.site-header--brand .main-bar-wraper > div {
+    min-height: 4.25rem;
+  }
 }
 .site-header .site-button {
   min-height: 2.5rem;
@@ -4855,9 +4855,9 @@ footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
   color: inherit;
 }
 .site-footer__monogram {
-  width: 3.15rem;
+  width: 6rem;
   height: auto;
-  max-width: 50px;
+  max-width: none;
   flex-shrink: 0;
 }
 .site-footer .brand-lockup--footer {
@@ -5107,8 +5107,8 @@ footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
     font-size: clamp(0.62rem, 0.9vw, 0.72rem);
   }
   .site-footer__monogram {
-    width: 3.75rem;
-    max-width: 60px;
+    width: 6rem;
+    max-width: none;
   }
   .site-footer__tagline {
     letter-spacing: 0.22em;
@@ -5205,8 +5205,8 @@ footer h1, footer h2, footer h3, footer h4, footer h5, footer h6 {
     gap: 2rem 2.75rem;
   }
   .site-footer__monogram {
-    width: 4.25rem;
-    max-width: 68px;
+    width: 6rem;
+    max-width: none;
   }
   .site-footer__identity {
     gap: 1rem;

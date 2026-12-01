@@ -6,168 +6,205 @@ const imagesDir = path.resolve("src/assets/images");
 const lottieDir = path.resolve("src/assets/lottie/images");
 const source = path.join(imagesDir, "logo-source.png");
 
-/** Flood-fill edge-connected black background; keeps gold intact. */
-function removeEdgeBlackBackground(data, width, height) {
-  const total = width * height;
-  const visited = new Uint8Array(total);
-  const queue = new Int32Array(total);
-  let head = 0;
-  let tail = 0;
-
-  const isBackground = (idx) => {
-    const i = idx * 4;
-    const max = Math.max(data[i], data[i + 1], data[i + 2]);
-    return max < 45;
-  };
-
-  const push = (idx) => {
-    if (idx < 0 || idx >= total || visited[idx]) return;
-    if (!isBackground(idx)) return;
-    visited[idx] = 1;
-    queue[tail++] = idx;
-  };
-
-  for (let x = 0; x < width; x++) {
-    push(x);
-    push((height - 1) * width + x);
-  }
-  for (let y = 0; y < height; y++) {
-    push(y * width);
-    push(y * width + width - 1);
-  }
-
-  while (head < tail) {
-    const idx = queue[head++];
-    data[idx * 4 + 3] = 0;
-    const x = idx % width;
-    const y = Math.floor(idx / width);
-    if (x > 0) push(idx - 1);
-    if (x < width - 1) push(idx + 1);
-    if (y > 0) push(idx - width);
-    if (y < height - 1) push(idx + width);
-  }
-
-  // Soft feather on remaining near-black edge pixels
+/** Drop the black field, including holes inside letters. Navy stays. */
+function knockoutBlack(data) {
   for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] === 0) continue;
-    const max = Math.max(data[i], data[i + 1], data[i + 2]);
-    const min = Math.min(data[i], data[i + 1], data[i + 2]);
-    if (max < 28 && max - min < 14) {
-      data[i + 3] = Math.round(255 * ((max - 10) / 18));
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const blue = b > r + 15 && b >= g;
+    if (blue) continue;
+    if (max < 28 && max - min < 18) {
+      data[i + 3] = 0;
+      continue;
+    }
+    if (max < 42 && max - min < 16) {
+      data[i + 3] = Math.round(255 * ((max - 22) / 24));
     }
   }
 }
 
-async function toTransparentBuffer(input, width, height, sourceWidth, sourceHeight) {
-  const upscaling = width > sourceWidth || height > sourceHeight;
-  let pipeline = sharp(input).resize(width, height, {
-    fit: "fill",
-    kernel: sharp.kernel.lanczos3,
-    withoutEnlargement: false,
-  });
-
-  if (upscaling) {
-    pipeline = pipeline.sharpen({ sigma: 0.4, m1: 0.35, m2: 0.35 });
+function trimAlpha(data, width, height, pad = 12) {
+  let minX = width;
+  let minY = height;
+  let maxX = 0;
+  let maxY = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * 4 + 3] < 16) continue;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
   }
-
-  const { data, info } = await pipeline.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-
-  removeEdgeBlackBackground(data, info.width, info.height);
-
-  return { buffer: data, width: info.width, height: info.height };
+  minX = Math.max(0, minX - pad);
+  minY = Math.max(0, minY - pad);
+  maxX = Math.min(width - 1, maxX + pad);
+  maxY = Math.min(height - 1, maxY + pad);
+  const w = maxX - minX + 1;
+  const h = maxY - minY + 1;
+  const out = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    const src = ((y + minY) * width + minX) * 4;
+    data.copy(out, y * w * 4, src, src + w * 4);
+  }
+  return { data: out, width: w, height: h };
 }
 
-async function writePng(name, rawBuffer, width, height) {
-  const png = await sharp(rawBuffer, {
-    raw: { width, height, channels: 4 },
-  })
-    .png({ compressionLevel: 1, effort: 10 })
+/** Top mark only: globe, monogram, and plane. Stops at the gap above the wordmark. */
+function cropSymbol(data, width, height) {
+  const rowCount = new Array(height).fill(0);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * 4 + 3] > 20) rowCount[y]++;
+    }
+  }
+  let gapStart = -1;
+  let gapEnd = -1;
+  let run = -1;
+  for (let y = Math.round(height * 0.25); y < height; y++) {
+    if (rowCount[y] < 8) {
+      if (run < 0) run = y;
+    } else if (run >= 0) {
+      const len = y - run;
+      if (len > 12) {
+        gapStart = run;
+        gapEnd = y - 1;
+        break;
+      }
+      run = -1;
+    }
+  }
+  const cut = gapStart > 0 ? gapStart : Math.round(height * 0.62);
+  let minX = width;
+  let minY = height;
+  let maxX = 0;
+  let maxY = 0;
+  for (let y = 0; y < cut; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * 4 + 3] < 16) continue;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+  }
+  const pad = 22;
+  minX = Math.max(0, minX - pad);
+  minY = Math.max(0, minY - pad);
+  maxX = Math.min(width - 1, maxX + pad);
+  maxY = Math.min(cut - 1, maxY + pad);
+  const w = maxX - minX + 1;
+  const h = maxY - minY + 1;
+  const out = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    const src = ((y + minY) * width + minX) * 4;
+    data.copy(out, y * w * 4, src, src + w * 4);
+  }
+  return { data: out, width: w, height: h, gap: [gapStart, gapEnd] };
+}
+
+async function writeRaster(filePath, raw, width, height, kind) {
+  let pipeline = sharp(raw, { raw: { width, height, channels: 4 } });
+  if (kind === "webp") pipeline = pipeline.webp({ quality: 98, effort: 6, alphaQuality: 100 });
+  else pipeline = pipeline.png({ compressionLevel: 9, effort: 10 });
+  const buf = await pipeline.toBuffer();
+  await fs.writeFile(filePath, buf);
+  console.log(`${path.basename(filePath)}: ${width}x${height}, ${(buf.length / 1024).toFixed(1)}KB`);
+}
+
+async function writeLogoSet(baseName, raw, width, height, targetWidth) {
+  const targetHeight = Math.max(1, Math.round((targetWidth * height) / width));
+  const resized = await sharp(raw, { raw: { width, height, channels: 4 } })
+    .resize(targetWidth, targetHeight, { fit: "fill", kernel: sharp.kernel.lanczos3 })
+    .ensureAlpha()
+    .raw()
     .toBuffer();
-  await fs.writeFile(path.join(imagesDir, name), png);
-  console.log(`${name}: ${width}x${height}, ${(png.length / 1024).toFixed(1)}KB`);
-  return png;
+  await writeRaster(path.join(imagesDir, `${baseName}.png`), resized, targetWidth, targetHeight, "png");
+  await writeRaster(path.join(imagesDir, `${baseName}.webp`), resized, targetWidth, targetHeight, "webp");
+  return { width: targetWidth, height: targetHeight };
 }
 
-async function writeWebp(name, rawBuffer, width, height) {
-  const webp = await sharp(rawBuffer, {
-    raw: { width, height, channels: 4 },
-  })
-    .webp({ quality: 98, effort: 6, alphaQuality: 100 })
-    .toBuffer();
-  await fs.writeFile(path.join(imagesDir, name), webp);
-  console.log(`${name}: ${width}x${height}, ${(webp.length / 1024).toFixed(1)}KB`);
-}
-
-async function writeLogoSet(baseName, width, height, sourceWidth, sourceHeight) {
-  const { buffer, width: w, height: h } = await toTransparentBuffer(
-    source,
-    width,
-    height,
-    sourceWidth,
-    sourceHeight
-  );
-  await writePng(`${baseName}.png`, buffer, w, h);
-  await writeWebp(`${baseName}.webp`, buffer, w, h);
-}
-
-async function writeLottie(name, width, height, sourceWidth, sourceHeight) {
-  const { buffer, width: w, height: h } = await toTransparentBuffer(
-    source,
-    width,
-    height,
-    sourceWidth,
-    sourceHeight
-  );
-  const png = await sharp(buffer, { raw: { width: w, height: h, channels: 4 } })
-    .png({ compressionLevel: 2 })
+async function writeLottie(raw, width, height) {
+  const png = await sharp(raw, { raw: { width, height, channels: 4 } })
+    .resize(300, 323, {
+      fit: "contain",
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png({ compressionLevel: 9 })
     .toBuffer();
   const targets = [
-    path.join(lottieDir, name),
-    path.join(lottieDir, "desktop", name),
-    path.join(lottieDir, "mobile", name),
+    path.join(lottieDir, "img_0.png"),
+    path.join(lottieDir, "desktop", "img_0.png"),
+    path.join(lottieDir, "mobile", "img_0.png"),
   ];
-  for (const file of targets) {
-    await fs.writeFile(file, png);
-  }
-  console.log(`lottie ${name}: ${w}x${h}`);
+  for (const file of targets) await fs.writeFile(file, png);
+  console.log("lottie img_0.png: contained in 300x323");
 }
 
-async function writeFavicon() {
-  const master = await fs.readFile(path.join(imagesDir, "logo-dark@3x.png"));
-  await sharp(master).resize(32, 32).png().toFile(path.join(imagesDir, "_favicon-tmp.png"));
-  const { execSync } = await import("child_process");
-  execSync(
-    `python -c "from PIL import Image; img=Image.open('${path.join(imagesDir, "_favicon-tmp.png").replace(/\\/g, "/")}'); img.save('${path.join(imagesDir, "favicon.ico").replace(/\\/g, "/")}', format='ICO', sizes=[(32,32)])"`,
-    { stdio: "inherit" }
-  );
-  await fs.unlink(path.join(imagesDir, "_favicon-tmp.png"));
+async function writeFavicon(raw, width, height) {
+  const symbol = cropSymbol(raw, width, height);
+  console.log(`favicon crop ${symbol.width}x${symbol.height} gap=${symbol.gap.join("-")}`);
+  const side = Math.max(symbol.width, symbol.height);
+  const square = await sharp(symbol.data, {
+    raw: { width: symbol.width, height: symbol.height, channels: 4 },
+  })
+    .resize(side, side, {
+      fit: "contain",
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .resize(32, 32)
+    .png()
+    .toBuffer();
+  const png = square;
+  const header = Buffer.alloc(22);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
+  header[6] = 32;
+  header[7] = 32;
+  header[8] = 0;
+  header[9] = 0;
+  header.writeUInt16LE(1, 10);
+  header.writeUInt16LE(32, 12);
+  header.writeUInt32LE(png.length, 14);
+  header.writeUInt32LE(22, 18);
+  await fs.writeFile(path.join(imagesDir, "favicon.ico"), Buffer.concat([header, png]));
   console.log("favicon.ico updated");
 }
 
 async function main() {
-  const meta = await sharp(source).metadata();
-  const sourceWidth = meta.width;
-  const sourceHeight = meta.height;
-  console.log(`Source: ${sourceWidth}x${sourceHeight}`);
+  const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  console.log(`Source: ${info.width}x${info.height}`);
+  knockoutBlack(data);
+  const trimmed = trimAlpha(data, info.width, info.height);
+  console.log(`Trimmed: ${trimmed.width}x${trimmed.height}`);
 
-  const w1 = Math.round(sourceWidth / 3);
-  const h1 = Math.round(sourceHeight / 3);
-  const w2 = Math.round(sourceWidth * 2 / 3);
-  const h2 = Math.round(sourceHeight * 2 / 3);
+  const w1 = Math.max(1, Math.round(trimmed.width / 3));
+  const w2 = Math.max(1, Math.round((trimmed.width * 2) / 3));
+  const one = await writeLogoSet("logo-dark", trimmed.data, trimmed.width, trimmed.height, w1);
+  const two = await writeLogoSet("logo-dark@2x", trimmed.data, trimmed.width, trimmed.height, w2);
+  const three = await writeLogoSet("logo-dark@3x", trimmed.data, trimmed.width, trimmed.height, trimmed.width);
 
-  await writeLogoSet("logo-dark", w1, h1, sourceWidth, sourceHeight);
-  await writeLogoSet("logo-dark@2x", w2, h2, sourceWidth, sourceHeight);
-  await writeLogoSet("logo-dark@3x", sourceWidth, sourceHeight, sourceWidth, sourceHeight);
+  const symbol = cropSymbol(trimmed.data, trimmed.width, trimmed.height);
+  const sw1 = Math.max(1, Math.round(symbol.width / 3));
+  const sw2 = Math.max(1, Math.round((symbol.width * 2) / 3));
+  const mark = await writeLogoSet("logo-mark", symbol.data, symbol.width, symbol.height, sw1);
+  await writeLogoSet("logo-mark@2x", symbol.data, symbol.width, symbol.height, sw2);
+  await writeLogoSet("logo-mark@3x", symbol.data, symbol.width, symbol.height, symbol.width);
+  console.log(`Navbar mark 1x=${mark.width}x${mark.height}`);
 
-  await writeLottie("img_0.png", 300, 323, sourceWidth, sourceHeight);
-
+  await writeLottie(trimmed.data, trimmed.width, trimmed.height);
   try {
-    await writeFavicon();
-  } catch {
-    console.warn("favicon.ico skipped (PIL not available)");
+    await writeFavicon(trimmed.data, trimmed.width, trimmed.height);
+  } catch (err) {
+    console.warn("favicon.ico skipped:", err.message);
   }
 
-  console.log(`Done. 1x=${w1}x${h1}, 2x=${w2}x${h2}, 3x=${sourceWidth}x${sourceHeight}`);
+  console.log(`Done. 1x=${one.width}x${one.height}, 2x=${two.width}x${two.height}, 3x=${three.width}x${three.height}`);
 }
 
 main().catch((err) => {

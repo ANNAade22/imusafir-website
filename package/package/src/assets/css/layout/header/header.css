@@ -132,7 +132,7 @@
 }
 .brand-logo img {
     display: block;
-    height: 2.25rem;
+    height: 2.65rem;
     width: auto;
     max-width: none;
     object-fit: contain;
@@ -141,7 +141,8 @@
 }
 @media (min-width: 992px) {
     .brand-logo img {
-        height: 2.75rem;
+        height: 3.15rem;
+        width: auto;
     }
 }
 .site-header.site-header--brand .brand-logo {
@@ -246,7 +247,14 @@
     position: relative;
     z-index: 1;
     border-radius: inherit;
-    min-height: 3.5rem;
+    min-height: 3.75rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+@media (min-width: 992px) {
+    .site-header.site-header--brand .main-bar-wraper > div {
+        min-height: 4.25rem;
+    }
 }
 .site-header .site-button {
     min-height: 2.5rem;
