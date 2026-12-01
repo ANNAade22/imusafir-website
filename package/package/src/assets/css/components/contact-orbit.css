@@ -257,7 +257,8 @@
 }
 
 /* Override legacy #contact-form .contact-field rules inside Orbit */
-#contact-form .contact-orbit__field.contact-field {
+#contact-form .contact-orbit__field.contact-field,
+.contact-orbit__form .contact-orbit__field.contact-field {
   height: auto;
   min-height: 3rem;
   border-radius: 8px;
@@ -268,22 +269,26 @@
   color: var(--co-ink);
 }
 
-#contact-form .contact-orbit__field.contact-field:focus {
+#contact-form .contact-orbit__field.contact-field:focus,
+.contact-orbit__form .contact-orbit__field.contact-field:focus {
   border-color: var(--co-accent);
   background-color: #ffffff;
 }
 
-#contact-form .contact-orbit__select-wrap .contact-orbit__field.contact-field {
+#contact-form .contact-orbit__select-wrap .contact-orbit__field.contact-field,
+.contact-orbit__form .contact-orbit__select-wrap .contact-orbit__field.contact-field {
   padding-right: 2.5rem;
   background-image: none;
   color: var(--co-select-placeholder);
 }
 
-#contact-form .contact-orbit__select-wrap .contact-orbit__field.contact-field.has-value {
+#contact-form .contact-orbit__select-wrap .contact-orbit__field.contact-field.has-value,
+.contact-orbit__form .contact-orbit__select-wrap .contact-orbit__field.contact-field.has-value {
   color: var(--co-ink);
 }
 
-#contact-form textarea.contact-orbit__field.contact-field {
+#contact-form textarea.contact-orbit__field.contact-field,
+.contact-orbit__form textarea.contact-orbit__field.contact-field {
   min-height: 110px;
   padding-block: 0.8rem;
   font-size: 16px;
@@ -361,23 +366,6 @@
 
 .contact-orbit__submit {
   width: 100%;
-  min-height: 3.25rem;
-  background-color: var(--co-accent);
-  color: var(--co-ink);
-  font-weight: 700;
-  font-size: 15px;
-  font-family: inherit;
-  padding: 0.95rem 1.25rem;
-  border-radius: 9999px;
-  border: 0;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(197, 160, 89, 0.28);
-  transition: background-color 0.2s ease, transform 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.contact-orbit__submit:active {
-  transform: scale(0.98);
 }
 
 .contact-orbit__submit:disabled {
@@ -475,7 +463,9 @@
 
   .contact-orbit__field,
   #contact-form .contact-orbit__field.contact-field,
-  #contact-form textarea.contact-orbit__field.contact-field {
+  .contact-orbit__form .contact-orbit__field.contact-field,
+  #contact-form textarea.contact-orbit__field.contact-field,
+  .contact-orbit__form textarea.contact-orbit__field.contact-field {
     font-size: 14px;
   }
 
@@ -499,7 +489,8 @@
   }
 
   .contact-orbit__textarea,
-  #contact-form textarea.contact-orbit__field.contact-field {
+  #contact-form textarea.contact-orbit__field.contact-field,
+  .contact-orbit__form textarea.contact-orbit__field.contact-field {
     min-height: 120px;
   }
 }
@@ -552,11 +543,6 @@
 
   .contact-orbit__faq-list {
     gap: 0.75rem;
-  }
-
-  .contact-orbit__submit:hover {
-    background-color: var(--co-accent-hover);
-    color: var(--co-ink);
   }
 
   .contact-orbit__item:hover {

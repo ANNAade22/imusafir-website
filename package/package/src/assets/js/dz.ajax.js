@@ -33,6 +33,12 @@ function markFormStarted(form) {
   }
 }
 
+function restoreRetainedFields(form) {
+  form.querySelectorAll('[data-retain]').forEach((field) => {
+    field.value = field.dataset.retain;
+  });
+}
+
 function isAutomatedTiming(form) {
   const started = form.querySelector('[name="form-started"]');
   const raw = started && started.value.trim();
@@ -139,11 +145,17 @@ function encodeNetlifyFormBody(form) {
   return params.toString();
 }
 
+function formSuccessCopy(form) {
+  return form?.getAttribute('data-success')
+    || 'Thank you! Your message has been sent. We will be in touch shortly.';
+}
+
 function submitToNetlify(form, msgContainer, onComplete) {
   if (isLocalPreview()) {
     showFormMessage(
       msgContainer,
-      'Form submissions are processed on the live site. Test at imusafir.com/contact.html after deploying.',
+      form?.getAttribute('data-local-hint')
+        || 'Form submissions are processed on the live site. Test at imusafir.com/contact.html after deploying.',
       false
     );
     if (onComplete) onComplete();
@@ -162,8 +174,9 @@ function submitToNetlify(form, msgContainer, onComplete) {
     .then((response) => {
       if (response.ok) {
         markSubmitCooldown();
-        showFormMessage(msgContainer, 'Thank you! Your message has been sent. We will be in touch shortly.', true);
+        showFormMessage(msgContainer, formSuccessCopy(form), true);
         form.reset();
+        restoreRetainedFields(form);
         markFormStarted(form);
 
         const subjectInput = form.querySelector('#contact-subject');
@@ -204,8 +217,9 @@ function contactForm() {
       }
 
       if (isAutomatedTiming(form)) {
-        showFormMessage(msgContainer, 'Thank you! Your message has been sent. We will be in touch shortly.', true);
+        showFormMessage(msgContainer, formSuccessCopy(form), true);
         form.reset();
+        restoreRetainedFields(form);
         markFormStarted(form);
         return;
       }

@@ -87,4 +87,34 @@ Gallery build needs JPEG/PNG source files in `src/assets/images/gallery/`. If on
 |------|---------|
 | `src/` | Source HTML, CSS, JS, images (dev server root) |
 | `dist/` | Production output (generated; not committed) |
-| `scripts/` | Build and gallery tooling |
+| `scripts/` | Build, gallery, and Projects & Impact page generation |
+
+---
+
+## Projects & Impact
+
+Public pages are generated from `src/content/impact`. Drafts are kept in that folder and are not written to the website. Run `npm run generate:impact` after a content change when you are working locally. `npm start` and `npm run build` do this themselves.
+
+The editor is `/admin/`. It is not linked in the public menu.
+
+Before the editor can save on the live site, turn on these Netlify settings:
+
+1. Identity, with invitations only. Invite the people who should edit.
+2. Git Gateway, so a save commits to the repository and Netlify rebuilds.
+3. A form notification for `partnership-inquiry`, using the same inbox as the contact form.
+
+Inquiries are stored by Netlify Forms. Open the form in the Netlify dashboard to read them or download the CSV. There is no separate inquiry screen on the website.
+
+Confidential files belong in `private/impact-docs`. They are not copied to the public site. A visitor requests them through the inquiry form. Public downloads belong in `src/assets/documents/impact`.
+
+Set an item's status to **Published** and save it when it should go live. A future date does not publish by itself. The newsletter block stays hidden until `src/content/impact-settings.yml` has it enabled and points at an `https` subscription address.
+
+To edit without pushing, from the repository root:
+
+```powershell
+npx decap-server
+```
+
+Then open `http://localhost:3000/admin/` while `npm start` is running from `package/package`.
+
+This work is not deployed by the build alone. Review the branch, then publish it when you are ready.

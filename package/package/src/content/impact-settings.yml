@@ -1,0 +1,5 @@
+newsletter:
+  enabled: false
+  heading: ""
+  text: ""
+  action: ""

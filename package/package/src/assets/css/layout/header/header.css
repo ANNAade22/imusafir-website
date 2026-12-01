@@ -269,6 +269,22 @@
 .site-header.site-header--brand .navbar-nav a:hover {
     color: var(--primary) !important;
 }
+@media (min-width: 992px) {
+    .site-header.site-header--brand .navbar-nav {
+        flex-wrap: nowrap;
+    }
+}
+@media (min-width: 992px) and (max-width: 1279px) {
+    .site-header.site-header--brand .navbar-nav a {
+        font-size: 0.68rem;
+        letter-spacing: 0.03em;
+        padding-left: 0.4rem !important;
+        padding-right: 0.4rem !important;
+    }
+}
+.netlify-identity-button {
+    display: none !important;
+}
 .site-header.site-header--brand .header-nav {
     background: transparent;
 }

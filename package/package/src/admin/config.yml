@@ -1,0 +1,310 @@
+# Paths are from the git repository root. The site itself lives in package/package.
+local_backend: true
+site_url: https://imusafir.com
+display_url: https://imusafir.com
+logo_url: /assets/images/logo-dark.png
+backend:
+  name: git-gateway
+  branch: main
+media_folder: package/package/src/assets/images/impact
+public_folder: /assets/images/impact
+publish_mode: simple
+
+collections:
+  - name: impact
+    label: Projects & Impact
+    label_singular: Content item
+    folder: package/package/src/content/impact
+    create: true
+    slug: "{{fields.slug}}"
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{title}} — {{status}}"
+    sortable_fields: [title, date, status, order]
+    editor:
+      preview: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Subtitle, name: subtitle, widget: string, required: false }
+      - label: URL slug
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use lowercase letters, numbers, and hyphens"]
+        hint: Changing the slug changes the public URL the next time the item is published.
+      - label: Category
+        name: category
+        widget: relation
+        collection: impact_categories
+        search_fields: [name]
+        display_fields: [name]
+        value_field: slug
+      - { label: Short description, name: summary, widget: text, required: false }
+      - label: Publication status
+        name: status
+        widget: select
+        default: draft
+        options: [draft, published, archived]
+        hint: Only Published items appear on the website. Drafts stay in this library.
+      - label: Project status
+        name: projectStatus
+        widget: select
+        required: false
+        options: ["", "In Development", "Seeking Investment", "Seeking Partnerships", "Active", "Completed"]
+        hint: Leave blank for blogs, news, and other items that are not projects.
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Featured order, name: featuredOrder, widget: number, value_type: int, default: 0, required: false }
+      - { label: Display order, name: order, widget: number, value_type: int, default: 0, required: false }
+      - { label: Show publication date, name: showDate, widget: boolean, default: true }
+      - label: Show in Insights feed
+        name: showInInsights
+        widget: boolean
+        default: false
+        hint: Use this for blogs, company news, and market notes.
+      - { label: Pin to Insights feed, name: pinToInsights, widget: boolean, default: false }
+      - { label: Display priority, name: displayPriority, widget: number, value_type: int, default: 0, required: false }
+      - label: Anonymous case study
+        name: anonymous
+        widget: boolean
+        default: false
+        hint: Hides the client name and labels the page as a confidential client.
+      - { label: Client name, name: clientName, widget: string, required: false }
+      - { label: Tags, name: tags, widget: list, required: false, field: { label: Tag, name: tag, widget: string } }
+      - label: Publication date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        required: false
+      - { label: Author, name: author, widget: string, required: false, default: iMusafir }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Country or region, name: country, widget: string, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Cover alt text, name: coverAlt, widget: string, required: false }
+      - label: Image gallery
+        name: gallery
+        widget: list
+        required: false
+        fields:
+          - { label: Image, name: image, widget: image }
+          - { label: Alt text, name: alt, widget: string, required: false }
+          - { label: Caption, name: caption, widget: string, required: false }
+      - { label: Video URL, name: video, widget: string, required: false, hint: "YouTube, Vimeo, or a file path under /assets/" }
+      - label: Documents
+        name: documents
+        widget: list
+        required: false
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Summary, name: summary, widget: text, required: false }
+          - label: Visibility
+            name: visibility
+            widget: select
+            default: request
+            options:
+              - { label: Public download, value: public }
+              - { label: Request access, value: request }
+          - label: Public file
+            name: publicFile
+            widget: file
+            required: false
+            media_folder: package/package/src/assets/documents/impact
+            public_folder: /assets/documents/impact
+          - label: Confidential file
+            name: privateFile
+            widget: file
+            required: false
+            media_folder: package/package/private/impact-docs
+            public_folder: /private/impact-docs
+            hint: Confidential files are not given a public link. Visitors request them through the inquiry form.
+      - { label: Card button label, name: ctaLabel, widget: string, required: false }
+      - { label: Card button link, name: ctaUrl, widget: string, required: false }
+      - { label: Show inquiry form, name: showInquiry, widget: boolean, default: false }
+      - { label: SEO title, name: seoTitle, widget: string, required: false }
+      - { label: SEO description, name: seoDescription, widget: text, required: false }
+      - { label: Social sharing image, name: socialImage, widget: image, required: false }
+      - label: Related slugs
+        name: related
+        widget: list
+        required: false
+        field: { label: Slug, name: slug, widget: string }
+      - label: Content blocks
+        name: blocks
+        widget: list
+        required: false
+        types:
+          - label: Heading
+            name: heading
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: string }
+              - label: Level
+                name: level
+                widget: select
+                default: "2"
+                options: ["2", "3"]
+          - label: Rich text
+            name: richtext
+            widget: object
+            fields:
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: Image
+            name: image
+            widget: object
+            fields:
+              - { label: Image, name: image, widget: image }
+              - { label: Alt text, name: alt, widget: string, required: false }
+              - { label: Caption, name: caption, widget: string, required: false }
+          - label: Gallery
+            name: gallery
+            widget: object
+            fields:
+              - label: Images
+                name: images
+                widget: list
+                fields:
+                  - { label: Image, name: image, widget: image }
+                  - { label: Alt text, name: alt, widget: string, required: false }
+                  - { label: Caption, name: caption, widget: string, required: false }
+          - label: Video
+            name: video
+            widget: object
+            fields:
+              - { label: URL, name: url, widget: string }
+              - { label: Title, name: title, widget: string, required: false }
+          - label: Two columns
+            name: columns
+            widget: object
+            fields:
+              - { label: Left, name: left, widget: markdown, required: false }
+              - { label: Right, name: right, widget: markdown, required: false }
+          - label: Statistics
+            name: stats
+            widget: object
+            fields:
+              - label: Figures
+                name: items
+                widget: list
+                fields:
+                  - { label: Value, name: value, widget: string }
+                  - { label: Label, name: label, widget: string }
+          - label: Table
+            name: table
+            widget: object
+            fields:
+              - { label: Caption, name: caption, widget: string, required: false }
+              - label: Header cells
+                name: headers
+                widget: list
+                field: { label: Cell, name: cell, widget: string }
+              - label: Rows
+                name: rows
+                widget: list
+                fields:
+                  - label: Cells
+                    name: cells
+                    widget: list
+                    field: { label: Cell, name: cell, widget: string }
+          - label: Quote
+            name: quote
+            widget: object
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Role, name: role, widget: string, required: false }
+          - label: Timeline
+            name: timeline
+            widget: object
+            fields:
+              - label: Events
+                name: items
+                widget: list
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: When, name: when, widget: string, required: false }
+                  - { label: Text, name: text, widget: text, required: false }
+          - label: Document
+            name: document
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text, required: false }
+              - label: Visibility
+                name: visibility
+                widget: select
+                default: request
+                options:
+                  - { label: Public download, value: public }
+                  - { label: Request access, value: request }
+              - label: Public file
+                name: publicFile
+                widget: file
+                required: false
+                media_folder: package/package/src/assets/documents/impact
+                public_folder: /assets/documents/impact
+              - label: Confidential file
+                name: privateFile
+                widget: file
+                required: false
+                media_folder: package/package/private/impact-docs
+                public_folder: /private/impact-docs
+          - label: Button
+            name: cta
+            widget: object
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Link, name: url, widget: string, required: false }
+          - label: Inquiry form
+            name: inquiry
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false }
+          - label: Divider
+            name: divider
+            widget: object
+            fields:
+              - { label: Style, name: style, widget: string, required: false, default: line }
+
+  - name: impact_categories
+    label: Impact categories
+    label_singular: Category
+    folder: package/package/src/content/impact-categories
+    create: true
+    slug: "{{fields.slug}}"
+    extension: yml
+    format: yaml
+    identifier_field: name
+    summary: "{{name}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - label: Slug
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Use lowercase letters, numbers, and hyphens"]
+      - { label: Order, name: order, widget: number, value_type: int, default: 1 }
+      - { label: Active, name: active, widget: boolean, default: true, hint: Inactive categories stay off the public filter bar. }
+
+  - name: impact_settings
+    label: Impact settings
+    files:
+      - label: Newsletter
+        name: settings
+        file: package/package/src/content/impact-settings.yml
+        fields:
+          - label: Newsletter
+            name: newsletter
+            widget: object
+            fields:
+              - label: Enabled
+                name: enabled
+                widget: boolean
+                default: false
+                hint: Leave this off until a subscription service is ready.
+              - { label: Heading, name: heading, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false }
+              - label: Form action URL
+                name: action
+                widget: string
+                required: false
+                hint: An https address for the subscription service. The feed hides the form until this is set.

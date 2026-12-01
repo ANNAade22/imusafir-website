@@ -1,0 +1,42 @@
+.impact-admin-preview {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  color: #3d3833;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.impact-admin-preview__status {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 0.9rem;
+  background: #f5e6c8;
+  color: #1c1915;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.92rem;
+}
+
+.impact-admin-preview__kicker {
+  margin: 0;
+  color: #8a7040;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.impact-admin-preview h1 {
+  margin: 0.4rem 0 0;
+  color: #1c1915;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.impact-admin-preview__sub,
+.impact-admin-preview__summary {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.impact-admin-preview ol {
+  padding-left: 1.2rem;
+}
