@@ -664,7 +664,7 @@ function pageShell({ title, description, canonical, image, jsonLd, main, chrome 
   <div class="loading-area">
     <div class="loading-box"></div>
     <div class="loading-pic">
-      <img src="/assets/images/logo-dark.png?v=8" alt="" class="loading-logo">
+      <img src="/assets/images/logo-dark.png?v=10" alt="" class="loading-logo">
       <figure class="loader"><div class="dot white"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></figure>
     </div>
   </div>

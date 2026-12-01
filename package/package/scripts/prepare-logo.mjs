@@ -6,6 +6,31 @@ const imagesDir = path.resolve("src/assets/images");
 const lottieDir = path.resolve("src/assets/lottie/images");
 const source = path.join(imagesDir, "logo-source.png");
 
+/**
+ * Match the navbar: cream writing, gold accent. The old navy reads as blue
+ * on the dark bar and is the only blue on the site, so it becomes cream.
+ */
+function recolor(data) {
+  const gold = [197, 160, 89];
+  const cream = [245, 237, 224];
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] < 8) continue;
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const max = Math.max(r, g, b);
+    if (max < 8) continue;
+    const isBlue = b > r + 12 && b >= g;
+    const target = isBlue ? cream : gold;
+    const peak = isBlue ? b : max;
+    const srcPeak = isBlue ? 89 : 148;
+    const scale = Math.min(1.15, peak / srcPeak);
+    data[i] = Math.min(255, Math.round(target[0] * scale));
+    data[i + 1] = Math.min(255, Math.round(target[1] * scale));
+    data[i + 2] = Math.min(255, Math.round(target[2] * scale));
+  }
+}
+
 /** Drop the black field, including holes inside letters. Navy stays. */
 function knockoutBlack(data) {
   for (let i = 0; i < data.length; i += 4) {
@@ -112,7 +137,18 @@ async function writeRaster(filePath, raw, width, height, kind) {
   if (kind === "webp") pipeline = pipeline.webp({ quality: 98, effort: 6, alphaQuality: 100 });
   else pipeline = pipeline.png({ compressionLevel: 9, effort: 10 });
   const buf = await pipeline.toBuffer();
-  await fs.writeFile(filePath, buf);
+  let lastError;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      await fs.writeFile(filePath, buf);
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+  if (lastError) throw lastError;
   console.log(`${path.basename(filePath)}: ${width}x${height}, ${(buf.length / 1024).toFixed(1)}KB`);
 }
 
@@ -180,6 +216,7 @@ async function main() {
   const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   console.log(`Source: ${info.width}x${info.height}`);
   knockoutBlack(data);
+  recolor(data);
   const trimmed = trimAlpha(data, info.width, info.height);
   console.log(`Trimmed: ${trimmed.width}x${trimmed.height}`);
 
