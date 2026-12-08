@@ -22,9 +22,15 @@ date: 2026-12-02
 author: iMusafir
 location: Africa
 country: ""
-cover: /assets/images/gallery/photo-005.webp
-coverAlt: iMusafir gallery photograph
-gallery: []
+cover: /assets/images/impact/resin-tears-frankincense.webp
+coverAlt: Frankincense resin tears
+gallery:
+  - image: /assets/images/impact/harvest-somaliland.webp
+    alt: Harvester collecting frankincense resin from a Boswellia tree in Somaliland
+    caption: Resin harvest, Somaliland
+  - image: /assets/images/impact/boswellia-tree.webp
+    alt: Boswellia tree branch with leaves and flowers
+    caption: Boswellia, the frankincense tree
 video: ""
 documents: []
 ctaLabel: Partner With Us
