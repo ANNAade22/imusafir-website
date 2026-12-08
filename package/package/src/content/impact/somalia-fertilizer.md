@@ -23,8 +23,8 @@ date: 2026-12-02
 author: iMusafir
 location: Somalia and Indonesia
 country: Somalia
-cover: /assets/images/gallery/photo-001.webp
-coverAlt: iMusafir gallery photograph
+cover: /assets/images/impact/somalia-greenhouse.webp
+coverAlt: Farmer tending cucumber seedlings inside a greenhouse
 gallery: []
 video: ""
 documents: []

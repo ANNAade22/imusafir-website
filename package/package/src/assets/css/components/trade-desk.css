@@ -319,6 +319,118 @@
   background: rgba(255, 255, 255, 0.48);
 }
 
+.td-card__media,
+.td-feature__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
+}
+
+/* Negative margins mirror the card padding so the photo bleeds to the card edge. */
+.td-card__media {
+  margin: -1.45rem -1.25rem 1.1rem;
+}
+
+.td-feature__media {
+  margin: -1.55rem -1.3rem 1.1rem;
+}
+
+.td-card__media img,
+.td-feature__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.td-slider {
+  position: relative;
+}
+
+.td-slider__track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.td-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.td-slider__track:focus-visible {
+  outline: 2px solid var(--td-gold);
+  outline-offset: -2px;
+}
+
+.td-slider__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.td-slider__btn {
+  position: absolute;
+  top: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(28, 25, 21, 0.55);
+  color: #f7f1e6;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+.td-slider__btn:hover,
+.td-slider__btn:focus-visible {
+  background: var(--td-gold);
+}
+
+.td-slider__btn[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.td-slider__btn--prev {
+  left: 0.6rem;
+}
+
+.td-slider__btn--next {
+  right: 0.6rem;
+}
+
+.td-slider__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.6rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.td-slider__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.td-slider__dot.is-active {
+  width: 1.1rem;
+  background: #fff;
+}
+
 .td-card__icon {
   width: 2.75rem;
   height: 2.75rem;
@@ -569,6 +681,11 @@
   .td-feature {
     padding: 1.7rem 1.5rem 1.55rem;
   }
+
+  .td-card__media,
+  .td-feature__media {
+    margin: -1.7rem -1.5rem 1.2rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -617,6 +734,10 @@
   .td-card,
   .td-tabs__btn {
     transition: none;
+  }
+
+  .td-slider__track {
+    scroll-behavior: auto;
   }
 
   .td-card:hover {
