@@ -685,6 +685,7 @@ function pageShell({ title, description, canonical, image, jsonLd, main, chrome 
   <script defer src="/assets/vendor/xmenu/xmenu.js?v=20260801menu3"></script>
   <script defer src="/assets/js/dz.ajax.js?v=20261202impact"></script>
   <script defer src="/assets/js/custom.js?v=20260611"></script>
+  <script defer src="/assets/js/floating-capsule-nav.js?v=20261208nav1"></script>
   <script defer src="/assets/js/jelly-explore-button.js?v=20260808c"></script>
   <script defer src="/assets/js/impact.js?v=20261202link"></script>
 </body>

@@ -62,6 +62,8 @@ const Imusafir = (function () {
   };
 
   $(window).scroll(function () {
+    // Floating capsule nav owns scroll chrome when present.
+    if (document.getElementById("floating-capsule-nav")) return;
     if ($(this).scrollTop() > 50) {
       $(".sticky-header").addClass("is-fixed");
     } else {
