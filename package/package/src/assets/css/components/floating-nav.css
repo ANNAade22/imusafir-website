@@ -35,6 +35,20 @@
   display: contents;
 }
 
+/*
+ * The site's unlayered base reset sets `nav { display: block }`, which beats
+ * Tailwind's layered `hidden` utility. Control the desktop links directly so
+ * they stay hidden below 992px and only show as a flex row from lg up.
+ */
+#floating-capsule-nav nav[aria-label="Primary"] {
+  display: none;
+}
+@media (min-width: 992px) {
+  #floating-capsule-nav nav[aria-label="Primary"] {
+    display: flex;
+  }
+}
+
 /* Hide floating side tab while full-screen mobile nav is open. */
 body.mobile-nav-open .info-tab-trigger {
   opacity: 0;

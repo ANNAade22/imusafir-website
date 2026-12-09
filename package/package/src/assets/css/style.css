@@ -41,8 +41,6 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
-    --text-4xl: 2.25rem;
-    --text-4xl--line-height: calc(2.5 / 2.25);
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
     --text-6xl: 3.75rem;
@@ -117,7 +115,6 @@
     --bld-num-drop-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     --z-index-1: 1;
     --z-index-2: 2;
-    --z-index-9: 9;
     --z-index-999: 999;
     --z-index-9999: 9999;
     --z-index-999999: 999999;
@@ -5048,6 +5045,14 @@ body.nav-open .menu-close.fade-overlay.menu-close--portal {
 }
 #floating-capsule-nav {
   display: contents;
+}
+#floating-capsule-nav nav[aria-label="Primary"] {
+  display: none;
+}
+@media (min-width: 992px) {
+  #floating-capsule-nav nav[aria-label="Primary"] {
+    display: flex;
+  }
 }
 body.mobile-nav-open .info-tab-trigger {
   opacity: 0;
