@@ -34,3 +34,9 @@
 #floating-capsule-nav {
   display: contents;
 }
+
+/* Hide floating side tab while full-screen mobile nav is open. */
+body.mobile-nav-open .info-tab-trigger {
+  opacity: 0;
+  pointer-events: none;
+}

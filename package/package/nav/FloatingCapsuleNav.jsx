@@ -59,7 +59,7 @@ function NavCta({ dark, className }) {
     <a
       href={CTA.href}
       className={clsx(
-        "nav-shine group relative isolate hidden items-center gap-2 overflow-hidden rounded-full px-4 py-2 text-sm font-medium transition sm:inline-flex",
+        "nav-shine group relative isolate hidden shrink-0 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition sm:inline-flex",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
         dark
           ? "bg-[#C5A059] text-[#1C1915] focus-visible:ring-[#C5A059] focus-visible:ring-offset-[#1C1915]"
@@ -117,9 +117,11 @@ export default function FloatingCapsuleNav() {
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.classList.add("mobile-nav-open");
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
+      document.body.classList.remove("mobile-nav-open");
       window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
@@ -128,16 +130,14 @@ export default function FloatingCapsuleNav() {
     setScrolled(window.scrollY > 24);
   }, []);
 
-  const logoSize = scrolled ? 40 : 48;
-
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[1000] px-3 pt-3 md:px-5">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[1001] px-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-5">
         <div className="mx-auto max-w-5xl">
           <motion.div
             className={clsx(
               "pointer-events-auto flex items-center gap-2 rounded-full backdrop-blur-xl ring-1 transition-[background-color,box-shadow,color,padding] duration-300",
-              scrolled ? "px-3 py-1.5 md:px-4" : "px-3.5 py-2 md:px-5",
+              scrolled ? "px-2.5 py-1.5 md:px-4" : "px-3 py-1.5 md:px-5 md:py-2",
               darkGlass
                 ? "bg-[#1C1915]/40 text-[#F5E6C8] shadow-[0_10px_30px_rgba(12,9,6,0.22)] ring-white/15"
                 : "bg-[#F5E6C8]/80 text-[#1C1915] shadow-[0_14px_40px_rgba(28,25,21,0.16)] ring-[#1C1915]/10"
@@ -152,33 +152,33 @@ export default function FloatingCapsuleNav() {
             <a
               href={BRAND.homeHref}
               className={clsx(
-                "group flex min-w-0 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                "group flex min-w-0 shrink-0 items-center gap-2 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] md:gap-2.5",
                 darkGlass ? "focus-visible:ring-offset-[#1C1915]" : "focus-visible:ring-offset-[#F5E6C8]"
               )}
               aria-label={`${BRAND.name} GLOBAL home`}
             >
               <span
                 className={clsx(
-                  "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full transition-transform duration-300 group-hover:-rotate-[8deg]",
+                  "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full transition-[transform,width,height] duration-300 group-hover:-rotate-[8deg]",
+                  scrolled ? "size-9 md:size-10" : "size-10 md:size-12",
                   darkGlass && "bg-[#F5E6C8] ring-1 ring-[#C5A059]/60"
                 )}
-                style={{ width: logoSize, height: logoSize }}
               >
                 <img
                   src={BRAND.logoSrc}
                   alt=""
-                  width={logoSize}
-                  height={logoSize}
+                  width={48}
+                  height={48}
                   className="h-full w-full object-contain p-1"
                   decoding="async"
                   fetchPriority="high"
                 />
               </span>
-              <span className="font-title truncate text-[0.95rem] font-semibold tracking-[0.04em] md:text-base">
+              <span className="font-title truncate text-[0.9rem] font-semibold tracking-[0.04em] sm:text-[0.95rem] md:text-base">
                 {BRAND.name}
               </span>
               <span
-                className="hidden size-1.5 rounded-full bg-[#C5A059] lg:inline-block"
+                className="hidden size-1.5 shrink-0 rounded-full bg-[#C5A059] lg:inline-block"
                 aria-hidden="true"
               />
             </a>
@@ -191,14 +191,14 @@ export default function FloatingCapsuleNav() {
                 {NAV_LINKS.map((link) => {
                   const active = isActivePath(pathname, link.href);
                   return (
-                    <li key={link.href}>
+                    <li key={link.href} className="shrink-0">
                       <a
                         href={link.href}
                         aria-current={active ? "page" : undefined}
                         onMouseEnter={() => setHovered(link.href)}
                         onMouseLeave={() => setHovered(null)}
                         className={clsx(
-                          "relative rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                          "relative inline-block whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
                           darkGlass
                             ? "text-[#F5E6C8]/90 hover:text-white focus-visible:ring-offset-[#1C1915]"
@@ -281,7 +281,7 @@ export default function FloatingCapsuleNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed inset-0 z-[999] overflow-y-auto bg-[#1C1915] text-[#F5E6C8] lg:hidden"
+            className="fixed inset-0 z-[1000] h-dvh overflow-x-hidden overflow-y-auto bg-[#1C1915] text-[#F5E6C8] lg:hidden"
             initial={
               reduceMotion
                 ? { opacity: 0 }
@@ -303,24 +303,17 @@ export default function FloatingCapsuleNav() {
                 : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
             }
           >
-            <div
-              className="pointer-events-none absolute -right-16 top-24 size-64 rounded-full bg-[#C5A059]/20 blur-3xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -left-20 bottom-24 size-72 rounded-full bg-[#C5A059]/12 blur-3xl"
-              aria-hidden="true"
-            />
-            <p
-              className="pointer-events-none absolute inset-x-0 top-1/3 text-center font-title text-[22vw] font-semibold leading-none text-white/[0.04]"
-              aria-hidden="true"
-            >
-              {BRAND.name}
-            </p>
+            <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+              <div className="absolute -right-16 top-24 size-64 rounded-full bg-[#C5A059]/20 blur-3xl" />
+              <div className="absolute -left-20 bottom-24 size-72 rounded-full bg-[#C5A059]/12 blur-3xl" />
+              <p className="absolute inset-x-0 top-1/3 select-none text-center font-title text-[22vw] font-semibold leading-none text-white/[0.04]">
+                {BRAND.name}
+              </p>
+            </div>
 
-            <div className="relative z-10 flex min-h-full flex-col px-6 pb-10 pt-28">
+            <div className="relative z-10 flex min-h-dvh flex-col px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24">
               <motion.ul
-                className="flex flex-col gap-2"
+                className="flex flex-col gap-1.5"
                 initial="hidden"
                 animate="show"
                 variants={{
@@ -347,14 +340,14 @@ export default function FloatingCapsuleNav() {
                         aria-current={active ? "page" : undefined}
                         onClick={() => setMenuOpen(false)}
                         className={clsx(
-                          "flex items-baseline gap-4 rounded-2xl py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
+                          "flex items-baseline gap-3.5 rounded-2xl py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]",
                           active ? "italic text-[#C5A059]" : "text-[#F5E6C8]"
                         )}
                       >
-                        <span className="font-base text-sm tabular-nums text-[#C5A059]">
+                        <span className="font-base text-xs tabular-nums text-[#C5A059] sm:text-sm">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-title text-4xl font-medium tracking-tight">
+                        <span className="font-title text-[clamp(1.6rem,6.2vw,2.25rem)] font-medium leading-tight tracking-tight">
                           {link.label}
                         </span>
                       </a>
@@ -363,7 +356,7 @@ export default function FloatingCapsuleNav() {
                 })}
               </motion.ul>
 
-              <div className="mt-auto space-y-5 pt-12">
+              <div className="mt-auto space-y-4 pt-8">
                 <a
                   href={CTA.href}
                   onClick={() => setMenuOpen(false)}

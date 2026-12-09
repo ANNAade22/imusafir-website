@@ -1,6 +1,38 @@
 {
   "photos": [
     {
+      "id": "photo-019",
+      "src": "assets/images/gallery/photo-019.jpeg",
+      "webp": "assets/images/gallery/photo-019.webp",
+      "thumb": "assets/images/gallery/thumbs/photo-019.webp",
+      "thumbFallback": "assets/images/gallery/thumbs/photo-019.jpeg",
+      "title": "Compact crawler mini excavator"
+    },
+    {
+      "id": "photo-020",
+      "src": "assets/images/gallery/photo-020.jpeg",
+      "webp": "assets/images/gallery/photo-020.webp",
+      "thumb": "assets/images/gallery/thumbs/photo-020.webp",
+      "thumbFallback": "assets/images/gallery/thumbs/photo-020.jpeg",
+      "title": "Mini excavator in industrial yard"
+    },
+    {
+      "id": "photo-021",
+      "src": "assets/images/gallery/photo-021.jpeg",
+      "webp": "assets/images/gallery/photo-021.webp",
+      "thumb": "assets/images/gallery/thumbs/photo-021.webp",
+      "thumbFallback": "assets/images/gallery/thumbs/photo-021.jpeg",
+      "title": "Mini excavator digital instrument display"
+    },
+    {
+      "id": "photo-022",
+      "src": "assets/images/gallery/photo-022.jpeg",
+      "webp": "assets/images/gallery/photo-022.webp",
+      "thumb": "assets/images/gallery/thumbs/photo-022.webp",
+      "thumbFallback": "assets/images/gallery/thumbs/photo-022.jpeg",
+      "title": "Mini excavator controls and components overview"
+    },
+    {
       "id": "photo-013",
       "src": "assets/images/gallery/photo-013.jpeg",
       "webp": "assets/images/gallery/photo-013.webp",
